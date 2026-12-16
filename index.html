@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>사장님 노무서류 작성기</title>
+<meta name="description" content="2026년 최저임금 기준 근로계약서와 임금명세서를 법정 기재사항에 맞춰 만들고 인쇄·저장하는 소상공인 노무 서류 도구" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://gidon0616.github.io/boss-labor-kit/" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://gidon0616.github.io/boss-labor-kit/sitemap.xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="사장님 노무서류 작성기" />
+<meta property="og:title" content="사장님 노무서류 작성기 — 2026 최저임금 근로계약서 · 임금명세서" />
+<meta property="og:description" content="시급과 근무시간만 넣으면 주휴수당·월급이 계산되고, 법정 기재사항을 채운 근로계약서와 임금명세서가 바로 출력됩니다. 입력한 내용은 브라우저 밖으로 나가지 않습니다." />
+<meta property="og:url" content="https://gidon0616.github.io/boss-labor-kit/" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="사장님 노무서류 작성기 — 2026 최저임금 근로계약서 · 임금명세서" />
+<meta name="twitter:description" content="시급과 근무시간만 넣으면 주휴수당·월급이 계산되고, 근로계약서와 임금명세서가 바로 출력됩니다." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication",
+ "name":"사장님 노무서류 작성기",
+ "url":"https://gidon0616.github.io/boss-labor-kit/",
+ "applicationCategory":"BusinessApplication",
+ "operatingSystem":"Any (웹 브라우저)",
+ "browserRequirements":"JavaScript",
+ "inLanguage":"ko",
+ "description":"2026년 최저임금(시급 10,320원)을 기준으로 주휴수당과 월급을 계산하고, 근로계약서와 임금명세서를 법정 기재사항에 맞춰 인쇄·저장하는 소상공인용 무료 웹 도구입니다.",
+ "isAccessibleForFree":true,
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+ "featureList":["2026 최저임금 확인","주휴수당·월급 계산","근로계약서 작성·인쇄","임금명세서 작성·인쇄","노무 체크리스트","A4 인쇄(PDF 저장)"]}
+</script>
+<meta name="theme-color" content="#E8E0D0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#12151B" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231B2A4A'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='%23FAF7F0'%3E%E2%9C%8E%3C/text%3E%3C/svg%3E" />
+<style>
+/* ───────────────────── 토큰 ───────────────────── */
+:root{
+  --desk:#E8E0D0;
+  --paper:#FAF7F0;
+  --paper-hi:#FFFDF6;
+  --ink:#1B2A4A;
+  --ink-2:#4C5C7A;
+  --ink-3:#8694AB;
+  --line:#D8CDB6;
+  --line-2:#E9E2D2;
+  --red:#C83E37;
+  --red-ink:#8E2B26;
+  --red-soft:rgba(200,62,55,.08);
+  --navy-soft:rgba(27,42,74,.055);
+  --ok:#2F6B4F;
+  --ok-soft:rgba(47,107,79,.08);
+  --warn:#A65C10;
+  --warn-soft:rgba(166,92,16,.09);
+  --shadow:0 1px 2px rgba(27,42,74,.06), 0 8px 20px -12px rgba(27,42,74,.28);
+  --sel:#1B2A4A;
+  --sel-ink:#FAF7F0;
+  --sans:'Pretendard', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --disp:'Do Hyeon', 'Pretendard', system-ui, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --desk:#12151B;
+    --paper:#1B2029;
+    --paper-hi:#222834;
+    --ink:#EAE4D6;
+    --ink-2:#A9B5C7;
+    --ink-3:#6F7C90;
+    --line:#333B48;
+    --line-2:#2A313D;
+    --red:#E4695F;
+    --red-ink:#F2A79F;
+    --red-soft:rgba(228,105,95,.12);
+    --navy-soft:rgba(159,182,218,.08);
+    --ok:#7FC09A;
+    --ok-soft:rgba(127,192,154,.10);
+    --warn:#E0A45C;
+    --warn-soft:rgba(224,164,92,.10);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 24px -14px rgba(0,0,0,.7);
+    --sel:#3A4863;
+    --sel-ink:#F1EBDD;
+  }
+}
+
+/* ───────────────────── 기본 ───────────────────── */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; overflow-x:clip; }
+html,body{ margin:0; padding:0; }
+body{
+  min-height:100vh;
+  background:var(--desk);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(120,100,60,.035) 0 1px, transparent 1px 4px),
+    radial-gradient(120% 60% at 50% 0, rgba(255,255,255,.35), transparent 70%);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.55;
+  word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+}
+@media (prefers-color-scheme: dark){
+  body{ background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 4px); }
+}
+button{ font-family:inherit; }
+h1,h2,h3,h4,p,ol,ul{ margin:0; padding:0; }
+ol,ul{ list-style:none; }
+.mono{ font-family:var(--mono); font-variant-numeric:tabular-nums; }
+
+/* ───────────────────── 표지 · 탭 ───────────────────── */
+.cover{ position:relative; padding-top:14px; }
+.cover-in{
+  max-width:1180px; margin:0 auto; padding:0 16px 10px;
+  display:flex; align-items:flex-start; gap:12px;
+}
+.brand{ min-width:0; flex:1; }
+.kicker{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.14em;
+  color:var(--red); text-transform:uppercase; margin-bottom:6px;
+}
+.cover h1{
+  font-family:var(--disp); font-weight:400;
+  font-size:clamp(23px, 6.4vw, 32px); line-height:1.18; letter-spacing:-.01em;
+  color:var(--ink);
+}
+.cover .sub{ margin-top:6px; font-size:12.5px; color:var(--ink-2); line-height:1.5; }
+
+.seal-badge{
+  flex:none; width:94px; height:94px; border-radius:50%;
+  border:2.5px solid var(--red); color:var(--red);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  transform:rotate(-7deg); opacity:.94; margin-top:2px;
+  box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 4.5px rgba(200,62,55,.45);
+  background:radial-gradient(circle at 40% 35%, rgba(255,255,255,.5), transparent 62%);
+}
+@media (prefers-color-scheme: dark){ .seal-badge{ background:none; box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 4.5px rgba(228,105,95,.4); } }
+.sb-k{ font-size:9.5px; letter-spacing:.04em; line-height:1.2; }
+.sb-v{ font-family:var(--mono); font-size:19px; font-weight:600; letter-spacing:-.03em; line-height:1.25; }
+.sb-u{ font-size:9px; letter-spacing:.06em; opacity:.85; }
+
+.tabs{
+  position:sticky; top:0; z-index:30;
+  max-width:1180px; margin:0 auto; padding:6px 16px 0;
+  display:flex; gap:5px; align-items:flex-end;
+  background:linear-gradient(var(--desk) 62%, transparent);
+  backdrop-filter:blur(2px);
+}
+.tab{
+  flex:1 1 0; min-width:0; min-height:46px;
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  padding:9px 4px 10px;
+  border:1px solid transparent; border-bottom:1px solid var(--line);
+  border-radius:11px 11px 0 0;
+  background:transparent; color:var(--ink-2);
+  font-size:13px; font-weight:600; letter-spacing:-.01em;
+  cursor:pointer; transition:background .15s, color .15s, box-shadow .15s;
+}
+.tab .ico{ font-size:14px; }
+.tab.on{
+  background:var(--paper); color:var(--ink);
+  border-color:var(--line); border-bottom-color:var(--paper);
+  box-shadow:inset 0 3px 0 var(--red), 0 -1px 0 var(--paper);
+}
+.tab:active{ transform:translateY(1px); }
+
+/* ───────────────────── 레이아웃 ───────────────────── */
+.wrap{ max-width:1180px; margin:0 auto; padding:14px 16px 0; }
+.panel{ display:none; }
+.panel.on{ display:block; animation:fade .18s ease-out; }
+@keyframes fade{ from{ opacity:.4 } to{ opacity:1 } }
+.split{ display:block; }
+.form-col{ min-width:0; }
+.doc-col{ min-width:0; margin-top:16px; }
+@media (min-width:960px){
+  .split{ display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:20px; align-items:start; }
+  .doc-col{ margin-top:0; position:sticky; top:66px; }
+  .doc-col .sheet{ max-width:760px; margin:0 auto; }
+  .tab{ flex:0 0 auto; padding:11px 26px; font-size:13.5px; }
+  .tabs{ gap:4px; }
+}
+
+/* ───────────────────── 카드 · 폼 ───────────────────── */
+.card{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
+  padding:13px 13px 14px; margin-bottom:11px; box-shadow:var(--shadow);
+}
+.card-h{
+  display:flex; align-items:center; gap:8px;
+  font-family:var(--disp); font-weight:400; font-size:16px; color:var(--ink);
+  margin-bottom:10px; letter-spacing:-.01em;
+}
+.hnum{
+  font-family:var(--mono); font-size:10px; font-weight:600; color:var(--red);
+  border:1px solid rgba(200,62,55,.5); border-radius:5px;
+  padding:2px 4px; line-height:1; letter-spacing:.02em;
+}
+.hnum.muted{ color:var(--ink-3); border-color:var(--line); }
+.hint{ font-size:11.5px; color:var(--ink-3); line-height:1.5; margin-top:6px; }
+.hint.warn{ color:var(--warn); }
+.lab{ display:block; font-size:11.5px; color:var(--ink-2); margin-bottom:4px; letter-spacing:.005em; }
+.field{ display:block; margin-bottom:10px; }
+.field:last-child{ margin-bottom:0; }
+.inp{
+  width:100%; min-width:0; min-height:44px;
+  font-family:inherit; font-size:15px; color:var(--ink);
+  background:var(--paper-hi); border:1px solid var(--line); border-radius:9px;
+  padding:10px 11px; line-height:1.3;
+  -webkit-appearance:none; appearance:none;
+}
+select.inp{ background-image:none; }
+.inp::placeholder{ color:var(--ink-3); opacity:.85; }
+.inp:focus{ outline:none; border-color:var(--ink); box-shadow:0 0 0 3px var(--navy-soft); }
+.inp.num{ font-family:var(--mono); text-align:right; padding-right:12px; }
+.row2{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.row2 > *{ min-width:0; }
+.row3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.row3 > *{ min-width:0; }
+
+.seg-wrap{ display:flex; gap:6px; }
+.seg{
+  flex:1 1 0; min-width:0; min-height:44px; padding:8px 5px;
+  border:1px solid var(--line); border-radius:9px;
+  background:var(--paper-hi); color:var(--ink-2);
+  font-size:13px; font-weight:600; cursor:pointer;
+  transition:background .14s, color .14s, border-color .14s;
+}
+.seg[aria-pressed="true"]{ background:var(--sel); border-color:var(--sel); color:var(--sel-ink); }
+.seg:active{ transform:translateY(1px); }
+
+.dows{ display:flex; gap:4px; }
+.dow{
+  flex:1 1 0; min-width:0; min-height:44px; padding:0;
+  border:1px solid var(--line); border-radius:9px;
+  background:var(--paper-hi); color:var(--ink-2);
+  font-size:14px; font-weight:600; cursor:pointer;
+}
+.dow[aria-pressed="true"]{ background:var(--sel); border-color:var(--sel); color:var(--sel-ink); }
+.dow[data-key$="6"], .dow[data-key$="7"]{ color:var(--red); }
+.dow[aria-pressed="true"][data-key$="6"], .dow[aria-pressed="true"][data-key$="7"]{ background:var(--red); border-color:var(--red); color:#fff; }
+
+.switch{ display:flex; align-items:flex-start; gap:9px; min-height:44px; padding:6px 0; cursor:pointer; }
+.switch input{ width:19px; height:19px; margin:2px 0 0; accent-color:var(--red); flex:none; }
+.switch span{ font-size:13.5px; color:var(--ink-2); line-height:1.45; }
+
+.live{
+  margin-top:10px; padding:9px 11px;
+  border:1px dashed var(--line); border-radius:10px; background:var(--navy-soft);
+  display:grid; gap:5px;
+}
+.live-row{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:12.5px; color:var(--ink-2); }
+.live-row b{ font-family:var(--mono); font-weight:600; color:var(--ink); font-size:13px; letter-spacing:-.02em; text-align:right; }
+.live-row.key b{ color:var(--red); font-size:14.5px; }
+
+.flag{ display:flex; gap:7px; margin-top:8px; padding:9px 11px; border-radius:10px; font-size:12.5px; line-height:1.5; border:1px solid transparent; }
+.flag .fi{ flex:none; font-size:13px; line-height:1.35; }
+.flag.bad{ background:var(--red-soft); border-color:rgba(200,62,55,.32); color:var(--red-ink); }
+.flag.info{ background:var(--navy-soft); border-color:var(--line); color:var(--ink-2); }
+.flag.ok{ background:var(--ok-soft); border-color:rgba(47,107,79,.3); color:var(--ok); }
+.flag.warn{ background:var(--warn-soft); border-color:rgba(166,92,16,.3); color:var(--warn); }
+.flag b{ font-weight:700; }
+.flag .mono{ font-weight:600; }
+
+details.more{ margin-top:9px; border-top:1px dashed var(--line-2); padding-top:9px; }
+details.more summary{ font-size:12px; color:var(--ink-2); cursor:pointer; list-style:none; display:flex; align-items:center; gap:6px; }
+details.more summary::-webkit-details-marker{ display:none; }
+details.more summary::before{ content:'＋'; font-size:11px; color:var(--red); }
+details.more[open] summary::before{ content:'－'; }
+details.more ul{ margin-top:8px; display:grid; gap:5px; }
+details.more li{ font-size:12px; color:var(--ink-2); line-height:1.5; padding-left:14px; position:relative; }
+details.more li::before{ content:'✓'; position:absolute; left:0; color:var(--ok); font-size:11px; }
+
+/* ───────────────────── 도구 버튼 ───────────────────── */
+.tools{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.tool{
+  display:inline-flex; align-items:center; gap:5px;
+  min-height:40px; padding:8px 12px; border-radius:999px;
+  border:1px solid var(--line); background:var(--paper); color:var(--ink);
+  font-size:12.5px; font-weight:600; cursor:pointer; white-space:nowrap;
+}
+.tool:active{ transform:translateY(1px); }
+.tool.primary{ background:var(--ink); border-color:var(--ink); color:#FAF7F0; }
+@media (prefers-color-scheme: dark){ .tool.primary{ color:#12151B; } }
+.tool.sealed{ border-color:var(--red); color:var(--red); background:var(--red-soft); }
+.tool .ti{ font-size:13px; }
+
+/* ───────────────────── 문서(종이) ───────────────────── */
+.sheet{
+  position:relative; background:var(--paper-hi); color:var(--ink);
+  border:1px solid var(--line); border-radius:7px;
+  padding:20px 16px 20px; box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.sheet::before{
+  content:''; position:absolute; inset:0 0 auto 0; height:5px; background:var(--ink);
+}
+.sheet::after{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background-image:radial-gradient(rgba(120,100,60,.05) .7px, transparent .7px);
+  background-size:5px 5px; opacity:.7;
+}
+@media (prefers-color-scheme: dark){ .sheet::after{ opacity:.35; } }
+.sheet > *{ position:relative; z-index:1; }
+@media (min-width:960px){
+  .sheet{ padding:26px 30px 28px 42px; }
+  .sheet::after{
+    background-image:
+      linear-gradient(90deg, transparent 29px, rgba(200,62,55,.30) 29px, rgba(200,62,55,.30) 30px, transparent 30px),
+      radial-gradient(rgba(120,100,60,.05) .7px, transparent .7px);
+    background-size:auto, 5px 5px;
+  }
+}
+.sheet-eyebrow{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:8px;
+}
+.sheet h2{
+  font-family:var(--disp); font-weight:400;
+  font-size:21px; letter-spacing:.26em; text-align:center; color:var(--ink);
+  margin:2px 0 2px; padding-left:.26em;
+}
+.sheet .doc-sub{ text-align:center; font-size:11px; color:var(--ink-2); margin-bottom:14px; }
+.sheet .lead{ font-size:12.5px; color:var(--ink-2); line-height:1.7; margin-bottom:12px; }
+.clauses{ display:grid; gap:9px; counter-reset:cl; }
+.clauses li{
+  position:relative; padding-left:22px; font-size:12.5px; line-height:1.62; color:var(--ink);
+  counter-increment:cl;
+}
+.clauses li::before{
+  content:counter(cl); position:absolute; left:0; top:1px;
+  font-family:var(--mono); font-size:10px; font-weight:600; color:var(--red);
+  border:1px solid rgba(200,62,55,.45); border-radius:4px; width:16px; height:16px;
+  display:flex; align-items:center; justify-content:center;
+}
+.clauses b{ display:block; font-size:11.5px; color:var(--ink-2); font-weight:600; letter-spacing:.02em; margin-bottom:1px; }
+.clauses .v{ display:block; }
+.clauses .v + .v{ margin-top:2px; color:var(--ink-2); }
+.clauses .sm{ font-size:11px; color:var(--ink-3); }
+
+.doc-meta{ width:100%; border-collapse:collapse; table-layout:fixed; margin:10px 0 14px; }
+.doc-meta th, .doc-meta td{
+  border:1px solid var(--line); padding:6px 7px; font-size:11.5px; text-align:left; vertical-align:top;
+  overflow-wrap:anywhere;
+}
+.doc-meta th{ width:31%; background:var(--navy-soft); color:var(--ink-2); font-weight:600; }
+
+.doc-table{ width:100%; border-collapse:collapse; table-layout:fixed; margin-top:6px; }
+.doc-table th, .doc-table td{
+  border-bottom:1px solid var(--line-2); padding:6px 4px; vertical-align:top; text-align:left;
+  font-size:11.5px; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere;
+}
+.doc-table thead th{
+  border-top:1.5px solid var(--ink); border-bottom:1px solid var(--ink);
+  font-size:11px; font-weight:700; color:var(--ink); padding:7px 4px;
+}
+.doc-table td.num, .doc-table th.num{ text-align:right; font-family:var(--mono); font-size:10.5px; letter-spacing:-.02em; white-space:nowrap; }
+.doc-table tbody td:first-child{ font-weight:600; }
+.doc-table tfoot td{
+  border-top:1.5px solid var(--ink); border-bottom:1.5px solid var(--ink);
+  font-weight:700; font-size:12px; padding:7px 4px;
+}
+.doc-table tfoot td.num{ font-size:11.5px; }
+.col-item{ width:30%; }
+.col-calc{ width:43%; }
+.col-amt{ width:27%; }
+.doc-table .calc{ color:var(--ink-3); font-size:10.5px; }
+
+.net{
+  margin-top:12px; padding:10px 12px; border:1.5px solid var(--ink); border-radius:6px;
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+}
+.net .k{ font-size:12px; font-weight:700; }
+.net .v{ font-family:var(--mono); font-size:17px; font-weight:600; letter-spacing:-.03em; }
+
+.sum3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--line); border-radius:6px; overflow:hidden; margin:10px 0 2px; }
+.sum3 > div{ padding:8px 6px; border-right:1px solid var(--line); text-align:center; }
+.sum3 > div:last-child{ border-right:0; }
+.sum3 .k{ display:block; font-size:10px; color:var(--ink-2); margin-bottom:2px; }
+.sum3 .v{ display:block; font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:-.03em; }
+.sum3 > div:nth-child(3){ background:var(--navy-soft); }
+
+.sheet-note{ margin-top:12px; padding-top:9px; border-top:1px dashed var(--line); }
+.sheet-note p{ font-size:10.5px; color:var(--ink-3); line-height:1.6; }
+.sheet-note p + p{ margin-top:3px; }
+
+.sheet-date{ text-align:center; font-size:12px; color:var(--ink-2); margin:16px 0 12px; letter-spacing:.02em; }
+.sign{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+.sign-cell{ position:relative; text-align:center; }
+.sign-cap{ display:block; font-size:10.5px; color:var(--ink-3); margin-bottom:4px; }
+.sign-name{ display:block; font-size:13px; font-weight:600; margin-bottom:2px; }
+.sign-underline{ display:block; border-bottom:1px solid var(--ink); height:26px; }
+.sign-note{ display:block; font-size:9.5px; color:var(--ink-3); margin-top:3px; }
+.seal{
+  position:absolute; right:0; top:12px; width:58px; height:58px;
+  color:var(--red); opacity:0; transform:rotate(-14deg) scale(1.5);
+  pointer-events:none;
+}
+.stamped .seal{ opacity:.92; transform:rotate(-9deg) scale(1); }
+.stamped.pulse .seal{ animation:stampIn .42s cubic-bezier(.2,1.5,.45,1) both; }
+@keyframes stampIn{
+  0%{ opacity:0; transform:rotate(-16deg) scale(1.8); }
+  60%{ opacity:.95; transform:rotate(-8deg) scale(.94); }
+  100%{ opacity:.92; transform:rotate(-9deg) scale(1); }
+}
+.seal-mid{ font-family:var(--disp); font-size:34px; fill:currentColor; }
+
+/* ───────────────────── 계산기 · 체크리스트 ───────────────────── */
+.hero{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-bottom:11px; }
+.hero-cell{
+  background:var(--paper); border:1px solid var(--line); border-radius:12px;
+  padding:11px 6px; text-align:center; box-shadow:var(--shadow);
+}
+.hero-cell .k{ display:block; font-size:10.5px; color:var(--ink-2); margin-bottom:3px; }
+.hero-cell .v{ display:block; font-family:var(--mono); font-size:15px; font-weight:600; letter-spacing:-.04em; }
+.hero-cell .u{ display:block; font-size:9.5px; color:var(--ink-3); margin-top:1px; }
+.hero-cell.hot .v{ color:var(--red); }
+
+.chkgrp{ margin-bottom:6px; }
+.chk-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 0 4px; }
+.chk-head h4{ font-family:var(--disp); font-weight:400; font-size:14px; color:var(--ink); }
+.chk-count{ font-family:var(--mono); font-size:11px; color:var(--ink-3); }
+.chk{
+  display:flex; gap:10px; align-items:flex-start;
+  min-height:44px; padding:9px 2px; border-bottom:1px dashed var(--line-2);
+  cursor:pointer;
+}
+.chk:last-child{ border-bottom:0; }
+.chk input{ position:absolute; opacity:0; width:0; height:0; }
+.chk-box{
+  flex:none; width:20px; height:20px; margin-top:1px; border-radius:6px;
+  border:1.5px solid var(--line); background:var(--paper-hi); position:relative;
+  transition:background .12s, border-color .12s;
+}
+.chk input:checked + .chk-box{ background:var(--red); border-color:var(--red); }
+.chk input:checked + .chk-box::after{
+  content:''; position:absolute; left:6px; top:2px; width:5px; height:10px;
+  border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg);
+}
+.chk input:focus-visible + .chk-box{ box-shadow:0 0 0 3px var(--navy-soft); }
+.chk-t{ font-size:12.5px; line-height:1.45; color:var(--ink-2); min-width:0; }
+.chk-t em{ font-style:normal; font-size:10.5px; color:var(--ink-3); margin-left:4px; white-space:nowrap; }
+.chk input:checked ~ .chk-t{ color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:1px; }
+
+.bar{ height:6px; border-radius:99px; background:var(--line-2); overflow:hidden; margin:4px 0 10px; }
+.bar > i{ display:block; height:100%; width:0; background:var(--red); border-radius:99px; transition:width .25s ease; }
+.bar-top{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:4px; }
+.bar-top .t{ font-family:var(--mono); font-size:11.5px; color:var(--ink-2); }
+
+.guide{ display:grid; gap:7px; }
+.guide-row{ display:flex; gap:8px; font-size:12px; line-height:1.5; color:var(--ink-2); }
+.guide-row .gk{ flex:none; width:74px; font-weight:600; color:var(--ink); font-size:11.5px; }
+.guide-row .gv{ min-width:0; }
+
+.foot{
+  max-width:1180px; margin:18px auto 0; padding:14px 16px 0;
+  border-top:1px solid var(--line); font-size:11px; color:var(--ink-3); line-height:1.6;
+}
+.foot p + p{ margin-top:5px; }
+
+#toast{
+  position:fixed; left:50%; bottom:calc(30px + env(safe-area-inset-bottom));
+  transform:translate(-50%, 14px); opacity:0; pointer-events:none;
+  max-width:calc(100vw - 32px);
+  background:var(--ink); color:var(--paper);
+  padding:10px 16px; border-radius:999px; font-size:13px; font-weight:600;
+  text-align:center; z-index:90; transition:opacity .2s, transform .2s;
+  box-shadow:0 8px 20px -8px rgba(0,0,0,.4);
+}
+@media (prefers-color-scheme: dark){ #toast{ color:#12151B; } }
+#toast.on{ opacity:1; transform:translate(-50%, 0); }
+
+/* 복사용 텍스트 시트 (클립보드가 막힌 화면에서 직접 선택·복사) */
+.copybox{
+  position:fixed; left:0; right:0; bottom:0; z-index:95;
+  background:var(--paper); border-top:1px solid var(--line);
+  border-radius:16px 16px 0 0; box-shadow:0 -10px 30px -12px rgba(0,0,0,.35);
+  padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+  max-height:82vh; display:flex; flex-direction:column; gap:8px;
+  animation:sheetUp .22s ease-out;
+}
+.copybox[hidden]{ display:none; }
+@keyframes sheetUp{ from{ transform:translateY(14px); opacity:.4 } to{ transform:none; opacity:1 } }
+.cb-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.cb-head b{ font-family:var(--disp); font-weight:400; font-size:16px; }
+.cb-close{ border:1px solid var(--line); background:var(--paper-hi); color:var(--ink-2); border-radius:999px; padding:7px 12px; font-size:12.5px; font-weight:600; }
+.cb-hint{ font-size:11.5px; color:var(--ink-2); line-height:1.5; }
+#cb-text{
+  width:100%; flex:1 1 auto; min-height:34vh; max-height:52vh;
+  font-family:var(--mono); font-size:12px; line-height:1.6; color:var(--ink);
+  background:var(--paper-hi); border:1px solid var(--line); border-radius:10px;
+  padding:11px; resize:none; white-space:pre-wrap;
+  user-select:text; -webkit-user-select:text;
+}
+.cb-actions{ display:flex; gap:6px; }
+
+/* ───────────────────── 인쇄 ───────────────────── */
+@media print{
+  @page{ size:A4; margin:12mm 12mm; }
+  :root{
+    --desk:#fff; --paper:#fff; --paper-hi:#fff;
+    --ink:#111; --ink-2:#333; --ink-3:#666;
+    --line:#999; --line-2:#bbb; --red:#B4342D; --red-ink:#7a211d;
+    --red-soft:#fff; --navy-soft:#fff; --ok:#111; --ok-soft:#fff; --warn:#111; --warn-soft:#fff;
+    --shadow:none;
+  }
+  html,body{ background:#fff !important; padding:0 !important; }
+  .cover, .tabs, .form-col, .tools, .foot, #toast, .no-print, #panel-calc{ display:none !important; }
+  .panel:not(.on){ display:none !important; }
+  .wrap{ max-width:none !important; padding:0 !important; }
+  .split{ display:block !important; }
+  .doc-col{ position:static !important; margin:0 !important; }
+  .doc-col .sheet{ max-width:none !important; margin:0 !important; }
+  .sheet{
+    border:0 !important; border-radius:0 !important; padding:0 !important;
+    box-shadow:none !important; overflow:visible !important; background:#fff !important;
+  }
+  .sheet::before, .sheet::after{ display:none !important; }
+  .sheet h2{ font-size:18pt; margin:0 0 2px; }
+  .doc-sub{ margin-bottom:8px; }
+  .sheet-eyebrow{ margin-bottom:4px; }
+  .lead{ margin-bottom:8px; }
+  .clauses{ gap:5px; }
+  .clauses li{ font-size:9pt; line-height:1.5; }
+  .clauses b{ font-size:8.2pt; }
+  .doc-meta{ margin:6px 0 8px; }
+  .doc-meta th, .doc-meta td{ padding:4px 6px; font-size:8.4pt; }
+  .doc-table th, .doc-table td{ padding:4px 5px; font-size:8.4pt; }
+  .doc-table td.num, .doc-table th.num{ font-size:8pt; }
+  .doc-table thead th{ padding:5px; }
+  .doc-table tfoot td{ padding:5px; font-size:8.6pt; }
+  .sum3{ margin:6px 0 2px; }
+  .sum3 > div{ padding:5px 4px; }
+  .net{ margin-top:8px; padding:7px 10px; }
+  .sheet-note{ margin-top:8px; padding-top:6px; }
+  .sheet-note p{ font-size:7.4pt; color:#444; line-height:1.45; }
+  .sheet-date{ font-size:9.5pt; margin:10px 0 6px; }
+  .sign{ margin-top:8px; gap:12px; }
+  .sign-underline{ height:20px; }
+  .sign-note{ font-size:7.4pt; }
+  .net .v{ font-size:12.5pt; }
+  .stamped .seal{ opacity:1; }
+  .seal{ right:20%; width:56px; height:56px; top:10px; }
+  .sign, .doc-table, .doc-meta, .net{ break-inside:avoid; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="brand">
+      <p class="kicker">2026 · 소상공인 노무 서류철</p>
+      <h1>사장님 노무서류 작성기</h1>
+      <p class="sub">최저임금 확인부터 근로계약서·임금명세서 출력까지, 한 화면에서.</p>
+    </div>
+    <div class="seal-badge" aria-hidden="true">
+      <span class="sb-k">2026 최저시급</span>
+      <span class="sb-v">10,320</span>
+      <span class="sb-u">원 · 시간</span>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="서류 선택">
+    <button class="tab on" role="tab" id="tab-contract" aria-selected="true" aria-controls="panel-contract" data-tab="contract"><span class="ico" aria-hidden="true">📄</span>근로계약서</button>
+    <button class="tab" role="tab" id="tab-pay" aria-selected="false" aria-controls="panel-pay" data-tab="pay" tabindex="-1"><span class="ico" aria-hidden="true">🧾</span>임금명세서</button>
+    <button class="tab" role="tab" id="tab-calc" aria-selected="false" aria-controls="panel-calc" data-tab="calc" tabindex="-1"><span class="ico" aria-hidden="true">🧮</span>계산기·체크</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- ═══════════════ 1. 근로계약서 ═══════════════ -->
+<section class="panel on" id="panel-contract" role="tabpanel" aria-labelledby="tab-contract">
+  <div class="split">
+    <div class="form-col no-print">
+
+      <div class="card">
+        <h2 class="card-h"><span class="hnum">01</span>계약 유형</h2>
+        <span class="lab">근로 형태</span>
+        <div class="seg-wrap" data-group="boss_kit_c_type" data-def="open">
+          <button type="button" class="seg" data-val="open" aria-pressed="true">정규직</button>
+          <button type="button" class="seg" data-val="fixed" aria-pressed="false">기간제</button>
+          <button type="button" class="seg" data-val="part" aria-pressed="false">아르바이트</button>
+        </div>
+        <p class="hint" id="c-type-hint">기간의 정함이 없는 근로계약입니다.</p>
+
+        <span class="lab" style="margin-top:13px">사업장 규모</span>
+        <div class="seg-wrap" data-group="boss_kit_c_size" data-def="under5">
+          <button type="button" class="seg" data-val="under5" aria-pressed="true">5인 미만</button>
+          <button type="button" class="seg" data-val="over5" aria-pressed="false">5인 이상</button>
+        </div>
+        <p class="hint">5인 미만이면 연장·야간·휴일 가산수당, 해고 제한, 휴업수당 등 근로기준법 일부 조항이 적용되지 않습니다.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-h"><span class="hnum">02</span>사업장과 근로자</h2>
+        <div class="row2">
+          <label class="field"><span class="lab">사업장 상호</span><input class="inp" type="text" data-key="boss_kit_c_emp" maxlength="24" placeholder="기돈분식" autocomplete="off"></label>
+          <label class="field"><span class="lab">대표자 성명</span><input class="inp" type="text" data-key="boss_kit_c_rep" maxlength="16" placeholder="이기돈" autocomplete="off"></label>
+        </div>
+        <label class="field"><span class="lab">사업장 주소</span><input class="inp" type="text" data-key="boss_kit_c_addr" maxlength="60" placeholder="서울시 마포구 ○○로 12" autocomplete="off"></label>
+        <div class="row2">
+          <label class="field"><span class="lab">근로자 성명</span><input class="inp" type="text" data-key="boss_kit_c_worker" maxlength="16" placeholder="김미영" autocomplete="off"></label>
+          <label class="field"><span class="lab">근로자 생년월일</span><input class="inp" type="date" data-key="boss_kit_c_birth"></label>
+        </div>
+        <label class="field"><span class="lab">업무의 내용</span><input class="inp" type="text" data-key="boss_kit_c_job" maxlength="50" placeholder="매장 판매 및 진열·정리" autocomplete="off"></label>
+      </div>
+
+      <div class="card">
+        <h2 class="card-h"><span class="hnum">03</span>계약기간</h2>
+        <div class="row2">
+          <label class="field"><span class="lab">시작일</span><input class="inp" type="date" data-key="boss_kit_c_start"></label>
+          <label class="field"><span class="lab">종료일</span><input class="inp" type="date" data-key="boss_kit_c_end"></label>
+        </div>
+        <p class="hint" id="c-period-hint">정규직은 종료일 없이 ‘기간의 정함이 없음’으로 표시됩니다.</p>
+        <label class="switch"><input type="checkbox" data-key="boss_kit_c_prob"><span>수습기간 3개월을 둡니다 <em style="font-style:normal;color:var(--ink-3)">(최저임금 90% 적용 가능 · 1년 이상 계약, 단순노무 제외)</em></span></label>
+      </div>
+
+      <div class="card">
+        <h2 class="card-h"><span class="hnum">04</span>근무시간</h2>
+        <span class="lab">근무 요일</span>
+        <div class="dows">
+          <button type="button" class="dow" data-key="boss_kit_c_d1" aria-pressed="true" aria-label="월요일">월</button>
+          <button type="button" class="dow" data-key="boss_kit_c_d2" aria-pressed="true" aria-label="화요일">화</button>
+          <button type="button" class="dow" data-key="boss_kit_c_d3" aria-pressed="true" aria-label="수요일">수</button>
+          <button type="button" class="dow" data-key="boss_kit_c_d4" aria-pressed="true" aria-label="목요일">목</button>
+          <button type="button" class="dow" data-key="boss_kit_c_d5" aria-pressed="true" aria-label="금요일">금</button>
+          <button type="button" class="dow" data-key="boss_kit_c_d6" aria-pressed="false" aria-label="토요일">토</button>
+          <button type="button" class="dow" data-key="boss_kit_c_d7" aria-pressed="false" aria-label="일요일">일</button>
+        </div>
+        <div class="row2" style="margin-top:10px">
+          <label class="field"><span class="lab">출근 시간</span><input class="inp" type="time" data-key="boss_kit_c_in" value="09:00"></label>
+          <label class="field"><span class="lab">퇴근 시간</span><input class="inp" type="time" data-key="boss_kit_c_out" value="18:00"></label>
+        </div>
+        <label class="field"><span class="lab">휴게시간(분)</span><input class="inp num" type="number" inputmode="numeric" min="0" max="240" step="10" data-key="boss_kit_c_break" value="60"></label>
+        <div class="live">
+          <div class="live-row"><span>1일 소정근로</span><b id="lv-daily">8시간</b></div>
+          <div class="live-row"><span>주 소정근로</span><b id="lv-week">40시간</b></div>
+          <div class="live-row"><span>주휴시간(주)</span><b id="lv-holw">8시간</b></div>
+          <div class="live-row"><span>월 소정근로</span><b id="lv-month">209시간</b></div>
+        </div>
+        <div id="c-time-flags"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-h"><span class="hnum">05</span>임금</h2>
+        <span class="lab">임금 형태</span>
+        <div class="seg-wrap" data-group="boss_kit_c_paytype" data-def="hourly">
+          <button type="button" class="seg" data-val="hourly" aria-pressed="true">시급제</button>
+          <button type="button" class="seg" data-val="monthly" aria-pressed="false">월급제</button>
+        </div>
+        <div class="row2" style="margin-top:10px">
+          <label class="field" id="f-rate"><span class="lab">시급(원)</span><input class="inp num" type="number" inputmode="numeric" min="0" step="10" data-key="boss_kit_c_rate" value="10320"></label>
+          <label class="field hidden-if-hourly" id="f-monthly"><span class="lab">월급(원)</span><input class="inp num" type="number" inputmode="numeric" min="0" step="10000" data-key="boss_kit_c_monthly" value="2156880"></label>
+          <label class="field"><span class="lab">지급일</span><input class="inp num" type="number" inputmode="numeric" min="1" max="31" data-key="boss_kit_c_payday" value="10"></label>
+        </div>
+        <label class="field"><span class="lab">주휴일</span>
+          <select class="inp" data-key="boss_kit_c_holiday">
+            <option value="0">일요일</option>
+            <option value="1">월요일</option>
+            <option value="2">화요일</option>
+            <option value="3">수요일</option>
+            <option value="4">목요일</option>
+            <option value="5">금요일</option>
+            <option value="6">토요일</option>
+          </select>
+        </label>
+        <div class="live">
+          <div class="live-row"><span>적용 시급</span><b id="lv-rate">10,320원</b></div>
+          <div class="live-row"><span>주휴수당(주)</span><b id="lv-holp">82,560원</b></div>
+          <div class="live-row"><span>월 주휴수당</span><b id="lv-holm">357,794원</b></div>
+          <div class="live-row key"><span>월 예상 급여</span><b id="lv-total">2,156,880원</b></div>
+        </div>
+        <div id="c-wage-flags"></div>
+      </div>
+
+      <details class="more">
+        <summary>근로계약서 법정 필수 기재사항 (근로기준법 제17조)</summary>
+        <ul>
+          <li>임금(구성항목·계산방법·지급방법)</li>
+          <li>소정근로시간</li>
+          <li>휴일(주휴일)</li>
+          <li>연차 유급휴가</li>
+          <li>근무 장소와 업무의 내용</li>
+          <li>서면 작성 후 근로자에게 1부 교부</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="doc-col">
+      <div class="tools no-print">
+        <button class="tool primary" type="button" id="btn-print-c"><span class="ti" aria-hidden="true">🖨</span>인쇄 · PDF</button>
+        <button class="tool" type="button" id="btn-copy-c"><span class="ti" aria-hidden="true">📋</span>복사</button>
+        <button class="tool" type="button" id="btn-text-c"><span class="ti" aria-hidden="true">📝</span>텍스트 보기</button>
+        <button class="tool" type="button" id="btn-html-c"><span class="ti" aria-hidden="true">💾</span>HTML 저장</button>
+        <button class="tool" type="button" id="btn-txt-c"><span class="ti" aria-hidden="true">📄</span>TXT 저장</button>
+        <button class="tool" type="button" id="btn-seal-c" aria-pressed="false"><span class="ti" aria-hidden="true">🔴</span>인감 날인</button>
+      </div>
+      <div id="doc-contract-slot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 2. 임금명세서 ═══════════════ -->
+<section class="panel" id="panel-pay" role="tabpanel" aria-labelledby="tab-pay" hidden>
+  <div class="split">
+    <div class="form-col no-print">
+
+      <div class="card">
+        <h2 class="card-h"><span class="hnum">01</span>근로자 정보</h2>
+        <div class="row2">
+          <label class="field"><span class="lab">사업장 상호</span><input class="inp" type="text" data-key="boss_kit_p_emp" maxlength="24" placeholder="기돈분식" autocomplete="off"></label>
+          <label class="field"><span class="lab">근로자 성명</span><input class="inp" type="text" data-key="boss_kit_p_name" maxlength="16" placeholder="김미영" autocomplete="off"></label>
+        </div>
+        <div class="row2">
+          <label class="field"><span class="lab">생년월일</span><input class="inp" type="date" data-key="boss_kit_p_birth"></label>
+          <label class="field"><span class="lab">사번 (선택)</span><input class="inp" type="text" data-key="boss_kit_p_empid" maxlength="12" placeholder="A-01" autocomplete="off"></label>
+        </div>
+        <button class="tool" type="button" id="btn-fill-p" style="margin-top:2px"><span class="ti" aria-hidden="true">↩</span>근로계약서 값 불러오기</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-h"><span class="hnum">02</span>지급 정보</h2>
+        <div class="row2">
+          <label class="field"><span class="lab">임금 지급일</span><input class="inp" type="date" data-key="boss_kit_p_paydate"></label>
+          <label class="field"><span class="lab">지급 방법</span><input class="inp" type="text" value="근로자 명의 계좌 입금" readonly></label>
+        </div>
+        <div class="row2">
+          <label class="field"><span class="lab">귀속 시작일</span><input class="inp" type="date" data-key="boss_kit_p_from"></label>
+          <label class="field"><span class="lab">귀속 종료일</span><input class="inp" type="date" data-key="boss_kit_p_to"></label>
+        </div>
+        <p class="hint">귀속기간은 이번 급여가 계산된 근무 기간입니다. 비워 두면 표시되지 않습니다.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-h"><span class="hnum">03</span>근로시간과 시급</h2>
+        <div class="row2">
+          <label class="field"><span class="lab">시급(원)</span><input class="inp num" type="number" inputmode="numeric" min="0" step="10" data-key="boss_kit_p_rate" value="10320"></label>
+          <label class="field"><span class="lab">월 소정근로시간</span><input class="inp num" type="number" inputmode="decimal" min="0" step="0.01" data-key="boss_kit_p_std" value="209"></label>
+        </div>
+        <div class="row2">
+          <label class="field"><span class="lab">월 주휴시간</span><input class="inp num" type="number" inputmode="decimal" min="0" step="0.01" data-key="boss_kit_p_holiday" value="34.67"></label>
+          <label class="field"><span class="lab">주휴수당 따로 표시</span>
+            <label class="switch" style="margin:0"><input type="checkbox" data-key="boss_kit_p_split" checked><span>기본급과 분리</span></label>
+          </label>
+        </div>
+        <span class="lab">사업장 규모 (가산수당)</span>
+        <div class="seg-wrap" data-group="boss_kit_p_size" data-def="under5">
+          <button type="button" class="seg" data-val="under5" aria-pressed="true">5인 미만</button>
+          <button type="button" class="seg" data-val="over5" aria-pressed="false">5인 이상</button>
+        </div>
+        <div class="row3" style="margin-top:10px">
+          <label class="field"><span class="lab">연장(시간)</span><input class="inp num" type="number" inputmode="decimal" min="0" step="0.5" data-key="boss_kit_p_ot" value="0"></label>
+          <label class="field"><span class="lab">야간(시간)</span><input class="inp num" type="number" inputmode="decimal" min="0" step="0.5" data-key="boss_kit_p_night" value="0"></label>
+          <label class="field"><span class="lab">휴일(시간)</span><input class="inp num" type="number" inputmode="decimal" min="0" step="0.5" data-key="boss_kit_p_hday" value="0"></label>
+        </div>
+        <p class="hint" id="p-size-hint">5인 미만: 연장·휴일 1.0배, 야간 가산 없음.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-h"><span class="hnum">04</span>수당</h2>
+        <div class="row2">
+          <label class="field"><span class="lab">식대(원)</span><input class="inp num" type="number" inputmode="numeric" min="0" step="10000" data-key="boss_kit_p_meal" value="200000"></label>
+          <label class="field"><span class="lab">기타수당 명칭</span><input class="inp" type="text" data-key="boss_kit_p_extra_label" maxlength="12" placeholder="직책수당" autocomplete="off"></label>
+        </div>
+        <label class="field"><span class="lab">기타수당 금액(원)</span><input class="inp num" type="number" inputmode="numeric" min="0" step="10000" data-key="boss_kit_p_extra" value="0"></label>
+        <p class="hint">식대는 월 20만원까지 비과세입니다(소득세법 시행령 제17조의2).</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-h"><span class="hnum">05</span>공제</h2>
+        <div class="row2">
+          <label class="field"><span class="lab">국민연금(%)</span><input class="inp num" type="number" inputmode="decimal" min="0" step="0.001" data-key="boss_kit_p_np" value="4.5"></label>
+          <label class="field"><span class="lab">건강보험(%)</span><input class="inp num" type="number" inputmode="decimal" min="0" step="0.001" data-key="boss_kit_p_hi" value="3.545"></label>
+        </div>
+        <div class="row2">
+          <label class="field"><span class="lab">장기요양(%)</span><input class="inp num" type="number" inputmode="decimal" min="0" step="0.0001" data-key="boss_kit_p_ltc" value="0.4591"></label>
+          <label class="field"><span class="lab">고용보험(%)</span><input class="inp num" type="number" inputmode="decimal" min="0" step="0.001" data-key="boss_kit_p_ei" value="0.9"></label>
+        </div>
+        <label class="field"><span class="lab">소득세(원)</span><input class="inp num" type="number" inputmode="numeric" min="0" step="100" data-key="boss_kit_p_tax" value="0"></label>
+        <div class="live">
+          <div class="live-row"><span>지급 총액</span><b id="lv-gross">2,514,674원</b></div>
+          <div class="live-row"><span>공제 총액</span><b id="lv-ded">0원</b></div>
+          <div class="live-row key"><span>차인지급액(실수령)</span><b id="lv-net">0원</b></div>
+        </div>
+        <div id="p-flags"></div>
+        <p class="hint">소득세는 국세청 간이세액표 기준 금액을 적습니다. 지방소득세는 소득세의 10%로 자동 계산됩니다. 요율은 참고값이며 실제 고지서와 다를 수 있습니다.</p>
+        <details class="more">
+          <summary>임금명세서 법정 기재사항 6가지 (시행령 제27조의2)</summary>
+          <ul>
+            <li>근로자 성명·생년월일(사번 등 특정 정보)</li>
+            <li>임금 지급일</li>
+            <li>임금 총액(지급총액·공제총액·실수령액)</li>
+            <li>기본급·수당 등 구성항목별 금액</li>
+            <li>출근일수·시간에 따라 달라지는 항목의 산출식</li>
+            <li>공제 항목별 금액과 총액</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="doc-col">
+      <div class="tools no-print">
+        <button class="tool primary" type="button" id="btn-print-p"><span class="ti" aria-hidden="true">🖨</span>인쇄 · PDF</button>
+        <button class="tool" type="button" id="btn-copy-p"><span class="ti" aria-hidden="true">📋</span>복사</button>
+        <button class="tool" type="button" id="btn-text-p"><span class="ti" aria-hidden="true">📝</span>텍스트 보기</button>
+        <button class="tool" type="button" id="btn-html-p"><span class="ti" aria-hidden="true">💾</span>HTML 저장</button>
+        <button class="tool" type="button" id="btn-txt-p"><span class="ti" aria-hidden="true">📄</span>TXT 저장</button>
+        <button class="tool" type="button" id="btn-seal-p" aria-pressed="false"><span class="ti" aria-hidden="true">🔴</span>인감 날인</button>
+      </div>
+      <div id="doc-pay-slot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 3. 계산기 · 체크리스트 ═══════════════ -->
+<section class="panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc" hidden>
+
+  <div class="hero">
+    <div class="hero-cell hot"><span class="k">2026 최저시급</span><span class="v">10,320</span><span class="u">원/시간</span></div>
+    <div class="hero-cell"><span class="k">일급 (8시간)</span><span class="v">82,560</span><span class="u">원</span></div>
+    <div class="hero-cell"><span class="k">월급 (209시간)</span><span class="v">2,156,880</span><span class="u">원</span></div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-h"><span class="hnum">06</span>주휴수당 · 월급 계산</h2>
+    <div class="row3">
+      <label class="field"><span class="lab">시급(원)</span><input class="inp num" type="number" inputmode="numeric" min="0" step="10" data-key="boss_kit_k_rate" value="10320"></label>
+      <label class="field"><span class="lab">1일 근로(시간)</span><input class="inp num" type="number" inputmode="decimal" min="0" step="0.5" data-key="boss_kit_k_daily" value="8"></label>
+      <label class="field"><span class="lab">주 근무일수</span><input class="inp num" type="number" inputmode="numeric" min="0" max="7" step="1" data-key="boss_kit_k_days" value="5"></label>
+    </div>
+    <div id="k-out"></div>
+    <div id="k-flags"></div>
+    <p class="hint">주휴수당은 1주 소정근로 15시간 이상 + 소정근로일 개근일 때 발생합니다. 4대보험은 근로자 부담분 약 9.4%로 계산한 참고값입니다.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="card-h"><span class="hnum">07</span>노무 체크리스트</h2>
+    <div class="bar-top"><span class="chk-count">전체 진행</span><span class="t" id="chk-total">0 / 18</span></div>
+    <div class="bar"><i id="chk-bar"></i></div>
+
+    <div class="chkgrp" data-chkgrp="hire">
+      <div class="chk-head"><h4>입사할 때</h4><span class="chk-count" id="chk-n-hire">0 / 6</span></div>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_hire1"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">근로계약서 서면 작성·교부 <em>제17조</em></span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_hire2"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">신분증·주민등록등본 사본 보관</span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_hire3"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">4대보험 취득신고 <em>14일 이내</em></span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_hire4"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">임금 지급 계좌·연락처 확인</span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_hire5"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">연장·야간·휴일 가산 기준 안내 <em>5인 이상</em></span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_hire6"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">직장 내 괴롭힘 예방·대응 절차 안내 <em>10인 이상 의무</em></span></label>
+    </div>
+
+    <div class="chkgrp" data-chkgrp="pay">
+      <div class="chk-head"><h4>급여 줄 때</h4><span class="chk-count" id="chk-n-pay">0 / 6</span></div>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_pay1"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">최저임금 10,320원 이상 확인 <em>2026</em></span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_pay2"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">주휴수당 지급 <em>주 15시간 이상</em></span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_pay3"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">임금명세서 교부 <em>서면 또는 전자문서</em></span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_pay4"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">지급일·지급방법 준수 <em>매월 1회, 통화</em></span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_pay5"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">연장·야간·휴일근로 수당 지급</span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_pay6"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">4대보험 근로자 부담분 공제·납부</span></label>
+    </div>
+
+    <div class="chkgrp" data-chkgrp="out">
+      <div class="chk-head"><h4>퇴사시킬 때 · 그만둘 때</h4><span class="chk-count" id="chk-n-out">0 / 6</span></div>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_out1"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">해고 시 30일 전 서면 통지 <em>5인 이상</em></span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_out2"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">퇴직금 지급 <em>1년 이상, 14일 이내</em></span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_out3"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">4대보험 상실신고 <em>14일 이내</em></span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_out4"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">퇴직·경력증명서 발급</span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_out5"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">남은 연차휴가 수당 정산</span></label>
+      <label class="chk"><input type="checkbox" data-key="boss_kit_chk_out6"><span class="chk-box" aria-hidden="true"></span><span class="chk-t">계약서·명세서 3년 보관 <em>근로기준법 제42조</em></span></label>
+    </div>
+    <div style="margin-top:10px"><button class="tool" type="button" id="chk-reset"><span class="ti" aria-hidden="true">↺</span>체크 초기화</button></div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-h"><span class="hnum muted">08</span>계산 기준 안내</h2>
+    <div class="guide">
+      <div class="guide-row"><span class="gk">최저임금</span><span class="gv">2026년 시간급 <b class="mono">10,320원</b> / 일급(8시간) <b class="mono">82,560원</b> / 월급(주 40시간·209시간) <b class="mono">2,156,880원</b>. 1인 이상 모든 사업장에 적용됩니다.</span></div>
+      <div class="guide-row"><span class="gk">주휴수당</span><span class="gv">1주 소정근로 15시간 이상 + 소정근로일 개근 시 발생. <b class="mono">(주 소정근로시간 ÷ 40) × 8 × 시급</b>, 주 40시간 이상은 8시간 × 시급.</span></div>
+      <div class="guide-row"><span class="gk">가산수당</span><span class="gv">5인 이상 사업장은 연장·야간근로 1.5배, 휴일근로 8시간 이내 1.5배·8시간 초과 2배(근로기준법 제56조). 5인 미만은 가산 의무 없음.</span></div>
+      <div class="guide-row"><span class="gk">수습 감액</span><span class="gv">1년 이상 계약의 수습 3개월 이내라면 최저임금의 90%(<b class="mono">9,288원</b>)까지 지급 가능. 단순노무(한국표준직업분류 대분류 9) 종사자는 감액 불가.</span></div>
+      <div class="guide-row"><span class="gk">명세서</span><span class="gv">임금명세서는 근로기준법 제48조 제2항, 필수 기재사항은 같은 법 시행령 제27조의2에 따릅니다.</span></div>
+      <div class="guide-row"><span class="gk">4대보험</span><span class="gv">근로자 부담 요율은 참고값(국민연금 4.5%, 건강보험 3.545%, 장기요양 0.4591%, 고용보험 0.9%)입니다. 실제 고지 금액을 확인해 수정하세요.</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="copybox no-print" id="copybox" hidden role="dialog" aria-modal="false" aria-labelledby="cb-title">
+  <div class="cb-head"><b id="cb-title">문서 텍스트</b><button class="cb-close" type="button" id="cb-close">닫기</button></div>
+  <p class="cb-hint">자동 복사가 막힌 화면에서는 아래 글을 길게 눌러 <b>전체 선택 → 복사</b>하면 됩니다.</p>
+  <textarea id="cb-text" readonly spellcheck="false"></textarea>
+  <div class="cb-actions">
+    <button class="tool primary" type="button" id="cb-select"><span class="ti" aria-hidden="true">✓</span>전체 선택</button>
+    <button class="tool" type="button" id="cb-copy"><span class="ti" aria-hidden="true">📋</span>복사해 보기</button>
+  </div>
+</div>
+
+<footer class="foot no-print">
+  <p>이 도구는 서류 작성을 돕는 참고 도구이며 법률 자문이 아닙니다. 실제 근로관계·사업장 규모에 따라 적용 법조가 달라질 수 있으니 중요한 판단은 노무사나 고용노동부(1350)에 확인하세요.</p>
+  <p>입력한 내용은 이 기기에 자동으로 저장됩니다. 외부로 전송되지 않습니다(외부 요청 0건).</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+var MIN = 10320;          /* 2026년 최저임금 시간급 */
+var MIN_DAY = 82560;      /* 8시간 */
+var MIN_MONTH = 2156880;  /* 209시간 */
+var MIN_PROB = 9288;      /* 수습 90% */
+var WEEKS = 4.345;        /* 월 평균 주수 */
+var DOW = ['일','월','화','수','목','금','토'];
+var MEM = {};
+var stampPulse = { c:false, p:false };
+
+/* ───────── 저장 ───────── */
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return (k in MEM) ? MEM[k] : null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} MEM[k] = v; }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} delete MEM[k]; }
+
+/* ───────── util ───────── */
+function $(s){ return document.querySelector(s); }
+function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+var ESC = { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ESC[c]; }); }
+function num(v, d){ var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.\-]/g,'')); return isFinite(n) ? n : d; }
+function r2(n){ return Math.round(n * 100) / 100; }
+function nf(n){ var x = Math.round(num(n,0)); return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function won(n){ return nf(n) + '원'; }
+function hh(n){ var v = r2(num(n,0)); return (Math.abs(v - Math.round(v)) < 0.005) ? String(Math.round(v)) : v.toFixed(2); }
+function p2(n){ return (n < 10 ? '0' : '') + n; }
+
+function fv(k){ var el = $('[data-key="' + k + '"]'); return el ? el.value : ''; }
+function iv(k, d){ var el = $('[data-key="' + k + '"]'); if(!el) return d; if(el.type === 'checkbox') return el.checked; return el.value === '' ? d : el.value; }
+function nv(k, d){ var v = num(fv(k), NaN); return isFinite(v) ? v : d; }
+function gval(k, d){ var v = lsGet(k); return (v === null || v === '') ? d : v; }
+function tg(k, d){ var el = $('[data-key="' + k + '"]'); if(el && el.tagName === 'BUTTON'){ var p = el.getAttribute('aria-pressed'); return p === null ? !!d : p === 'true'; } var v = lsGet(k); return v === null ? !!d : v === '1'; }
+
+function sealOn(){ return lsGet('boss_kit_seal') === '1'; }
+function toMin(t){ var a = String(t || '').split(':'); if(a.length < 2) return NaN; return (num(a[0],0) * 60) + num(a[1],0); }
+function fromMin(m){ m = ((m % 1440) + 1440) % 1440; return p2(Math.floor(m / 60)) + ':' + p2(m % 60); }
+function fTime(t){ var m = toMin(t); return isFinite(m) ? fromMin(m) : '—'; }
+
+function iso(d){ return d.getFullYear() + '-' + p2(d.getMonth()+1) + '-' + p2(d.getDate()); }
+function todayISO(){ return iso(new Date()); }
+function parseISO(s){ if(!s) return null; var a = String(s).split('-'); if(a.length < 3) return null; var d = new Date(+a[0], +a[1]-1, +a[2]); return isNaN(d.getTime()) ? null : d; }
+function dstr(s, blank){
+  var d = parseISO(s);
+  if(!d) return blank || '____년 __월 __일';
+  return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일';
+}
+function monthsBetween(a,b){
+  var A = parseISO(a), B = parseISO(b); if(!A || !B) return null;
+  /* 종료일을 포함해 세므로 하루를 더해 계산한다(12/16~다음해 12/15 = 12개월) */
+  var B2 = new Date(B.getFullYear(), B.getMonth(), B.getDate() + 1);
+  var m = (B2.getFullYear()-A.getFullYear())*12 + (B2.getMonth()-A.getMonth());
+  if(B2.getDate() < A.getDate()) m -= 1;
+  return m > 0 ? m : 0;
+}
+function addYears(s, y){
+  var d = parseISO(s); if(!d) return '';
+  var n = new Date(d.getFullYear()+y, d.getMonth(), d.getDate());
+  return iso(n);
+}
+
+/* ───────── 토스트 ───────── */
+var toastTimer = null;
+function toast(msg){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+}
+
+/* ───────── 계산 ───────── */
+function contractData(){
+  var type = gval('boss_kit_c_type', 'open');
+  var size = gval('boss_kit_c_size', 'under5');
+  var start = fv('boss_kit_c_start') || todayISO();
+  var endRaw = fv('boss_kit_c_end');
+  var end = endRaw || (type === 'open' ? '' : addYears(start, 1));
+  var inT = fv('boss_kit_c_in') || '09:00';
+  var outT = fv('boss_kit_c_out') || '18:00';
+  var brk = nv('boss_kit_c_break', 60);
+  var on = [], off = [];
+  for(var i = 1; i <= 7; i++){ (tg('boss_kit_c_d' + i, i <= 5) ? on : off).push(i); }
+  var a = toMin(inT), b = toMin(outT);
+  var span = b - a; if(!(span > 0)) span += 1440;
+  var dailyMin = Math.max(0, span - Math.max(0, brk));
+  var dailyH = r2(dailyMin / 60);
+  var weekH = r2(dailyH * on.length);
+  var holWeek = weekH >= 15 ? r2(Math.min(weekH, 40) / 40 * 8) : 0;
+  var monthH, holMonth;
+  if(weekH >= 40){ monthH = 209; holMonth = 34.67; }
+  else { monthH = r2((weekH + holWeek) * WEEKS); holMonth = r2(holWeek * WEEKS); }
+  var baseMonth = r2(Math.max(0, monthH - holMonth));
+
+  var payType = gval('boss_kit_c_paytype', 'hourly');
+  var rate, monthPay;
+  if(payType === 'monthly'){
+    monthPay = nv('boss_kit_c_monthly', Math.round(monthH * MIN));
+    rate = monthH > 0 ? monthPay / monthH : 0;
+  } else {
+    rate = nv('boss_kit_c_rate', MIN);
+    monthPay = Math.round(rate * monthH);
+  }
+  var basePay = Math.round(rate * baseMonth);
+  var holPay = Math.round(rate * holMonth);
+
+  return {
+    type: type, size: size, start: start, end: end,
+    months: (type === 'open' ? null : monthsBetween(start, end)),
+    inT: inT, outT: outT, brk: brk,
+    on: on, off: off, dailyH: dailyH, weekH: weekH,
+    holWeek: holWeek, monthH: monthH, holMonth: holMonth, baseMonth: baseMonth,
+    payType: payType, rate: rate, monthPay: monthPay, basePay: basePay, holPay: holPay,
+    probation: iv('boss_kit_c_prob', false),
+    payday: nv('boss_kit_c_payday', 10),
+    holidayIdx: +(gval('boss_kit_c_holiday', '0')),
+    emp: fv('boss_kit_c_emp').trim(),
+    rep: fv('boss_kit_c_rep').trim(),
+    addr: fv('boss_kit_c_addr').trim(),
+    worker: fv('boss_kit_c_worker').trim(),
+    birth: fv('boss_kit_c_birth'),
+    job: fv('boss_kit_c_job').trim()
+  };
+}
+
+function payData(){
+  var rate = nv('boss_kit_p_rate', MIN);
+  var std = Math.max(0, nv('boss_kit_p_std', 209));
+  var hol = Math.max(0, nv('boss_kit_p_holiday', 34.67));
+  var split = iv('boss_kit_p_split', true);
+  if(hol > std) hol = std;
+  var baseH = Math.max(0, std - hol);
+  var size = gval('boss_kit_p_size', 'under5');
+  var over5 = size === 'over5';
+  var otH = Math.max(0, nv('boss_kit_p_ot', 0));
+  var niH = Math.max(0, nv('boss_kit_p_night', 0));
+  var hdH = Math.max(0, nv('boss_kit_p_hday', 0));
+
+  var base = Math.round((split ? baseH : std) * rate);
+  var holPay = split ? Math.round(hol * rate) : 0;
+  var otMult = over5 ? 1.5 : 1.0;
+  var ot = Math.round(otH * rate * otMult);
+  var niMult = over5 ? 0.5 : 0;
+  var ni = Math.round(niH * rate * niMult);
+  var hdMult = over5 ? 1.5 : 1.0;
+  var hd = Math.round(hdH * rate * hdMult);
+  var meal = Math.max(0, nv('boss_kit_p_meal', 200000));
+  var extraLabel = fv('boss_kit_p_extra_label').trim();
+  var extra = Math.max(0, nv('boss_kit_p_extra', 0));
+
+  var gross = base + holPay + ot + ni + hd + meal + extra;
+  var taxable = Math.max(0, gross - Math.min(meal, 200000));
+
+  var npR = Math.max(0, nv('boss_kit_p_np', 4.5));
+  var hiR = Math.max(0, nv('boss_kit_p_hi', 3.545));
+  var ltcR = Math.max(0, nv('boss_kit_p_ltc', 0.4591));
+  var eiR = Math.max(0, nv('boss_kit_p_ei', 0.9));
+
+  var np = Math.floor(taxable * npR / 100);
+  var hi = Math.floor(taxable * hiR / 100);
+  var ltc = Math.floor(taxable * ltcR / 100);
+  var ei = Math.floor(taxable * eiR / 100);
+  var tax = Math.max(0, nv('boss_kit_p_tax', 0));
+  var ltax = Math.floor(tax * 0.1);
+  var ded = np + hi + ltc + ei + tax + ltax;
+  var net = gross - ded;
+
+  return {
+    rate: rate, std: std, hol: hol, split: split, baseH: baseH, over5: over5,
+    otH: otH, niH: niH, hdH: hdH, otMult: otMult, niMult: niMult, hdMult: hdMult,
+    base: base, holPay: holPay, ot: ot, ni: ni, hd: hd, meal: meal, extra: extra, extraLabel: extraLabel,
+    gross: gross, taxable: taxable,
+    npR: npR, hiR: hiR, ltcR: ltcR, eiR: eiR,
+    np: np, hi: hi, ltc: ltc, ei: ei, tax: tax, ltax: ltax,
+    ded: ded, net: net,
+    emp: fv('boss_kit_p_emp').trim(), name: fv('boss_kit_p_name').trim(),
+    birth: fv('boss_kit_p_birth'), empid: fv('boss_kit_p_empid').trim(),
+    paydate: fv('boss_kit_p_paydate'), from: fv('boss_kit_p_from'), to: fv('boss_kit_p_to')
+  };
+}
+
+function calcData(){
+  var rate = nv('boss_kit_k_rate', MIN);
+  var daily = Math.max(0, nv('boss_kit_k_daily', 8));
+  var days = Math.max(0, Math.min(7, Math.round(nv('boss_kit_k_days', 5))));
+  var week = r2(daily * days);
+  var holW = week >= 15 ? r2(Math.min(week, 40) / 40 * 8) : 0;
+  var monthH = week >= 40 ? 209 : r2((week + holW) * WEEKS);
+  var holMonth = week >= 40 ? 34.67 : r2(holW * WEEKS);
+  var monthPay = Math.round(rate * monthH);
+  var holWeekPay = Math.round(rate * holW);
+  var weekPay = Math.round(rate * week);
+  var monthHol = Math.round(rate * holMonth);
+  var insRate = 4.5 + 3.545 + 0.4591 + 0.9;
+  var ins = Math.floor(monthPay * insRate / 100);
+  return { rate: rate, daily: daily, days: days, week: week, holW: holW, monthH: monthH,
+    monthPay: monthPay, holWeekPay: holWeekPay, weekPay: weekPay, monthHol: monthHol,
+    insRate: insRate, ins: ins, net: monthPay - ins };
+}
+
+/* ───────── 미리보기 렌더 ───────── */
+function flagBox(kind, icon, html){
+  return '<div class="flag ' + kind + '"><span class="fi" aria-hidden="true">' + icon + '</span><span>' + html + '</span></div>';
+}
+
+function paintContract(){
+  var d = contractData();
+
+  $('#lv-daily').textContent = hh(d.dailyH) + '시간';
+  $('#lv-week').textContent = hh(d.weekH) + '시간' + (d.on.length ? ' · 주 ' + d.on.length + '일' : '');
+  $('#lv-holw').textContent = d.holWeek ? hh(d.holWeek) + '시간' : '없음';
+  $('#lv-month').textContent = hh(d.monthH) + '시간';
+  $('#lv-rate').textContent = won(d.rate);
+  $('#lv-holp').textContent = won(d.rate * d.holWeek);
+  $('#lv-holm').textContent = won(d.holPay);
+  $('#lv-total').textContent = won(d.monthPay);
+
+  /* 유형 안내 */
+  $('#c-type-hint').textContent = d.type === 'open'
+    ? '기간의 정함이 없는 근로계약입니다.'
+    : (d.type === 'fixed' ? '정해진 기간 동안 근무하는 기간제 근로계약입니다.' : '1주 소정근로시간이 짧은 단시간(아르바이트) 근로계약입니다.');
+  $('#c-period-hint').textContent = d.type === 'open'
+    ? '정규직은 종료일 없이 ‘기간의 정함이 없음’으로 표시됩니다.'
+    : '종료일을 비우면 시작일로부터 1년으로 채워집니다.';
+
+  /* 시급/월급 필드 표시 */
+  var monthly = d.payType === 'monthly';
+  $('#f-rate').style.display = monthly ? 'none' : '';
+  $('#f-monthly').style.display = monthly ? '' : 'none';
+
+  /* 시간 경고 */
+  var tf = '';
+  if(!d.on.length){
+    tf += flagBox('bad', '!', '근무 요일을 하나 이상 선택하세요.');
+  }
+  if(d.dailyH > 8){
+    tf += flagBox('info', 'i', '1일 소정근로가 <b class="mono">' + hh(d.dailyH) + '시간</b>입니다. 8시간을 넘는 시간은 연장근로이며, 5인 이상 사업장은 <b>1.5배</b> 가산이 필요합니다.');
+  } else if(d.weekH > 40){
+    tf += flagBox('info', 'i', '주 소정근로가 <b class="mono">' + hh(d.weekH) + '시간</b>입니다. 40시간을 넘는 시간은 연장근로이며, 5인 이상 사업장은 <b>1.5배</b> 가산이 필요합니다.');
+  }
+  if(d.weekH > 0 && d.weekH < 15){
+    tf += flagBox('info', 'i', '주 <b class="mono">' + hh(d.weekH) + '시간</b>은 15시간 미만이라 <b>주휴수당이 발생하지 않습니다</b>(근로기준법 제55조·시행령 제6조).');
+  }
+  if(d.brk < 30 && d.dailyH >= 4){
+    tf += flagBox('warn', '!', '1일 4시간 이상 근무하면 <b>30분 이상</b>의 휴게시간을 근로시간 도중에 주어야 합니다(제54조).');
+  }
+  $('#c-time-flags').innerHTML = tf;
+
+  /* 임금 경고 */
+  var threshold = d.probation ? MIN_PROB : MIN;
+  var wf = '';
+  if(d.rate + 0.5 < threshold){
+    var gap = Math.round(threshold - d.rate);
+    var gapMonth = Math.round((threshold - d.rate) * d.monthH);
+    wf += flagBox('bad', '×', '적용 시급 <b class="mono">' + won(d.rate) + '</b>은(는) ' + (d.probation ? '수습 최저임금 <b class="mono">' + won(MIN_PROB) + '</b>' : '2026년 최저임금 <b class="mono">' + won(MIN) + '</b>') + '보다 <b class="mono">' + won(gap) + '</b> 낮습니다. 최저임금법 위반입니다. (월 기준 약 <b class="mono">' + won(gapMonth) + '</b> 부족)');
+  } else if(d.rate + 0.5 < MIN && d.probation){
+    wf += flagBox('warn', '!', '수습 3개월 감액(90%)을 적용한 시급입니다. 1년 이상 계약이고 단순노무 직종이 아닐 때만 가능하며, 수습이 끝나면 <b class="mono">' + won(MIN) + '</b> 이상으로 올려야 합니다.');
+  } else {
+    wf += flagBox('ok', '✓', '2026년 최저임금 <b class="mono">' + won(MIN) + '</b> 이상입니다.');
+  }
+  if(d.payType === 'monthly' && d.monthH > 0 && d.monthPay < Math.round(MIN * d.monthH)){
+    wf += flagBox('bad', '×', '월급 <b class="mono">' + won(d.monthPay) + '</b>은(는) 월 소정근로 ' + hh(d.monthH) + '시간 기준 최저 월급 <b class="mono">' + won(MIN * d.monthH) + '</b>보다 적습니다.');
+  }
+  if(d.probation && d.months !== null && d.months < 12){
+    wf += flagBox('info', 'i', '계약기간이 1년 미만이면 수습 최저임금 감액(90%)을 적용할 수 없습니다.');
+  }
+  $('#c-wage-flags').innerHTML = wf;
+
+  $('#btn-seal-c').setAttribute('aria-pressed', sealOn() ? 'true' : 'false');
+  $('#btn-seal-c').classList.toggle('sealed', sealOn());
+
+  $('#doc-contract-slot').innerHTML = sheetContract(d);
+  stampPulse.c = false;
+}
+
+function sizeText(size){ return size === 'over5' ? '5인 이상 사업장' : '5인 미만 사업장'; }
+function typeText(type){ return type === 'open' ? '정규직' : (type === 'fixed' ? '기간제' : '단시간(아르바이트)'); }
+function dowText(on){
+  if(!on.length) return '________';
+  var sorted = on.slice().sort();
+  var names = sorted.map(function(i){ return DOW[i % 7]; });
+  var contig = true;
+  for(var k = 1; k < sorted.length; k++){ if(sorted[k] !== sorted[k-1] + 1) contig = false; }
+  if(sorted.length === 1) return names[0];
+  if(contig) return names[0] + '~' + names[names.length-1];
+  return names.join('·');
+}
+function sealSVG(){
+  /* 인감 도장: 이중 원 + 가운데 '인'. 잉크 번짐을 살짝 흉내낸 이중 타격 */
+  return '<svg class="seal" viewBox="0 0 120 120" aria-hidden="true">' +
+    '<g opacity=".32" transform="translate(1.6,1.2)">' +
+      '<circle cx="60" cy="60" r="53" fill="none" stroke="currentColor" stroke-width="5"/>' +
+      '<text class="seal-mid" x="60" y="73" text-anchor="middle">인</text>' +
+    '</g>' +
+    '<circle cx="60" cy="60" r="53" fill="none" stroke="currentColor" stroke-width="4.6"/>' +
+    '<circle cx="60" cy="60" r="45" fill="none" stroke="currentColor" stroke-width="1.3"/>' +
+    '<text class="seal-mid" x="60" y="73" text-anchor="middle">인</text>' +
+    '</svg>';
+}
+
+function sheetContract(d){
+  var stamped = sealOn();
+  var cls = 'sheet doc' + (stamped ? ' stamped' : '') + (stampPulse.c ? ' pulse' : '');
+  var rate = d.rate;
+  var period;
+  if(d.type === 'open'){
+    period = '계약기간의 정함이 없이 ' + dstr(d.start) + '부터 근로를 개시한다.';
+  } else {
+    period = dstr(d.start) + '부터 ' + dstr(d.end) + '까지' + (d.months !== null && d.months > 0 ? ' (' + d.months + '개월)' : '') + '로 한다.';
+    if(d.type === 'part') period += ' 「기간제 및 단시간근로자 보호 등에 관한 법률」에 따른 단시간 근로자로 한다.';
+    else period += ' 「기간제 및 단시간근로자 보호 등에 관한 법률」에 따른 기간제 근로자로 한다.';
+  }
+
+  var hoursTxt = '근무일 ' + dowText(d.on) + ' / ' + fTime(d.inT) + ' ~ ' + fTime(d.outT) + ' (휴게 ' + hh(d.brk) + '분)';
+  var hoursTxt2 = '1일 소정근로 ' + hh(d.dailyH) + '시간, 1주 소정근로 ' + hh(d.weekH) + '시간';
+
+  var holiday = '주휴일은 매주 ' + DOW[d.holidayIdx] + '요일로 한다. 근로기준법 제55조에 따른 유급휴일을 부여한다.';
+  var holiday2 = d.holWeek
+    ? '주휴수당: 1주 ' + hh(d.holWeek) + '시간 × ' + won(rate) + ' = ' + won(rate * d.holWeek) + ' (월 약 ' + won(d.holPay) + ')'
+    : '1주 소정근로시간이 15시간 미만이거나 소정근로일을 개근하지 못한 주에는 주휴수당이 발생하지 않는다.';
+
+  var wageMain = d.payType === 'monthly'
+    ? '월급 ' + won(d.monthPay) + ' (월 소정근로 ' + hh(d.monthH) + '시간 기준, 시급 환산 ' + won(rate) + ')'
+    : '시급 ' + won(rate) + ' (2026년 최저임금 시간급 ' + won(MIN) + ' 이상)';
+  var wageTotal = '월 예상 임금 ' + won(d.monthPay) + ' = 기본급 ' + won(d.basePay) + ' + 주휴수당 ' + won(d.holPay);
+
+  var extraNote = d.size === 'over5'
+    ? '연장·야간·휴일근로에는 근로기준법 제56조에 따른 가산수당을 지급한다(연장·야간 1.5배, 휴일 8시간 이내 1.5배).'
+    : '이 사업장은 상시 5명 미만 근로자를 사용하는 사업장으로, 근로기준법 제23조(해고 제한)·제40조·제43조(휴업수당)·제56조(가산수당) 등 일부 규정이 적용되지 않는다.';
+
+  var cls5 = [];
+  cls5.push(['계약기간', esc(period)]);
+  cls5.push(['근무장소', esc(d.addr || '○○○')]);
+  cls5.push(['업무의 내용', esc(d.job || '○○○')]);
+  cls5.push(['소정근로시간', esc(hoursTxt) + '<br>' + esc(hoursTxt2) + (d.type === 'part' ? '<br><span class="sm">1주 소정근로시간 ' + hh(d.weekH) + '시간의 단시간 근로자</span>' : '')]);
+  cls5.push(['휴일', esc(holiday) + '<br><span class="sm">' + esc(holiday2) + '</span>']);
+  cls5.push(['임금',
+    esc(wageMain) + '<br>' + esc(wageTotal) +
+    '<br>지급일: 매월 ' + Math.round(d.payday) + '일 / 지급방법: 근로자 명의 예금계좌 입금' +
+    (d.probation ? '<br><span class="sm">수습기간 3개월을 두며, 수습 중 임금은 최저임금의 90% 이상으로 한다(단순노무 제외).</span>' : '') +
+    (d.size === 'over5' ? '<br><span class="sm">' + esc(extraNote) + '</span>' : '')
+  ]);
+  cls5.push(['연차 유급휴가', '근로기준법 제60조에 따른 연차 유급휴가를 부여한다(1년 미만 월 1일, 1년 이상 15일). 단시간 근로자는 근로시간에 비례하여 부여한다.']);
+  cls5.push(['사회보험', '근로기준법 및 관련 법령에 따라 고용보험·산업재해보상보험·국민연금·건강보험에 가입한다(가입 제외 대상은 제외).']);
+  cls5.push(['계약서 교부', '사용자는 이 계약서를 서면으로 작성하여 근로자에게 1부를 교부하고 1부를 보관한다(근로기준법 제17조).']);
+  cls5.push(['기타', '이 계약에서 정하지 않은 사항은 근로기준법, 취업규칙 및 관계 법령에 따른다.']);
+
+  var lead = (d.emp || '○○○') + ' 대표자 ' + (d.rep || '○○○') + '과(와) 근로자 ' + (d.worker || '○○○') + '은(는) 다음과 같이 근로계약을 체결한다.';
+
+  var html = '';
+  html += '<div class="' + cls + '">';
+  html += '<p class="sheet-eyebrow">표준근로계약서 · 2026년판 · ' + esc(typeText(d.type)) + '</p>';
+  html += '<h2>근 로 계 약 서</h2>';
+  html += '<p class="doc-sub">' + esc(sizeText(d.size)) + ' / ' + esc(typeText(d.type)) + '</p>';
+  html += '<p class="lead">' + esc(lead) + '</p>';
+  html += '<ol class="clauses">';
+  for(var i = 0; i < cls5.length; i++){
+    html += '<li><b>' + cls5[i][0] + '</b><span class="v">' + cls5[i][1] + '</span></li>';
+  }
+  html += '</ol>';
+  html += '<p class="sheet-date">' + dstr(todayISO()) + '</p>';
+  html += '<div class="sign">';
+  html += '<div class="sign-cell"><span class="sign-cap">사업주(대표자)</span><span class="sign-name">' + esc(d.rep || '○○○') + '</span><span class="sign-underline"></span><span class="sign-note">(서명 또는 인)</span>' + (stamped ? sealSVG() : '') + '</div>';
+  html += '<div class="sign-cell"><span class="sign-cap">근로자</span><span class="sign-name">' + esc(d.worker || '○○○') + '</span><span class="sign-underline"></span><span class="sign-note">(서명)</span></div>';
+  html += '</div>';
+  html += '<div class="sheet-note">';
+  if(d.size !== 'over5') html += '<p>· 상시 5명 미만 사업장으로 근로기준법 제23조(해고 제한)·제40조·제43조(휴업수당)·제56조(가산수당) 등 일부 규정이 적용되지 않습니다.</p>';
+  html += '<p>· 2026년 최저임금 시간급 ' + nf(MIN) + '원 / 월 209시간 ' + nf(MIN_MONTH) + '원 기준으로 작성되었습니다.</p>';
+  html += '<p>· 근로계약서는 서면으로 작성해 근로자에게 1부 교부해야 합니다(근로기준법 제17조).</p></div>';
+  html += '</div>';
+  return html;
+}
+
+function sheetPay(p){
+  var stamped = sealOn();
+  var cls = 'sheet doc' + (stamped ? ' stamped' : '') + (stampPulse.p ? ' pulse' : '');
+  var rows = [];
+  var rate = p.rate;
+
+  rows.push(['기본급', p.split ? hh(p.baseH) + '시간 × ' + won(rate) : hh(p.std) + '시간 × ' + won(rate) + ' (주휴 포함)', p.base]);
+  if(p.split) rows.push(['주휴수당', hh(p.hol) + '시간 × ' + won(rate), p.holPay]);
+  if(p.otH) rows.push(['연장근로수당', hh(p.otH) + '시간 × ' + won(rate) + ' × ' + p.otMult.toFixed(1) + (p.over5 ? ' (가산 50%)' : ' (5인 미만 가산 없음)'), p.ot]);
+  if(p.niH) rows.push(['야간근로수당', hh(p.niH) + '시간 × ' + won(rate) + ' × ' + p.niMult.toFixed(1) + (p.over5 ? ' (가산 50%)' : ' (5인 미만 가산 없음)'), p.ni]);
+  if(p.hdH) rows.push(['휴일근로수당', hh(p.hdH) + '시간 × ' + won(rate) + ' × ' + p.hdMult.toFixed(1) + (p.over5 ? ' (8시간 이내 가산 50%)' : ' (5인 미만 가산 없음)'), p.hd]);
+  if(p.meal) rows.push(['식대', '월 ' + won(p.meal) + (p.meal > 200000 ? ' (20만원 초과분은 과세)' : ' (비과세)'), p.meal]);
+  if(p.extra) rows.push([p.extraLabel || '기타수당', '정액 지급', p.extra]);
+
+  var dedRows = [];
+  if(p.np) dedRows.push(['국민연금', '과세 ' + nf(p.taxable) + '원 × ' + p.npR + '%', p.np]);
+  if(p.hi) dedRows.push(['건강보험', '과세 ' + nf(p.taxable) + '원 × ' + p.hiR + '%', p.hi]);
+  if(p.ltc) dedRows.push(['장기요양보험', '과세 ' + nf(p.taxable) + '원 × ' + p.ltcR + '%', p.ltc]);
+  if(p.ei) dedRows.push(['고용보험', '과세 ' + nf(p.taxable) + '원 × ' + p.eiR + '%', p.ei]);
+  if(p.tax) dedRows.push(['소득세', '국세청 간이세액표 기준', p.tax]);
+  if(p.ltax) dedRows.push(['지방소득세', '소득세의 10%', p.ltax]);
+
+  var html = '';
+  html += '<div class="' + cls + '">';
+  html += '<p class="sheet-eyebrow">임금명세서 · 근로기준법 제48조 · 시행령 제27조의2</p>';
+  html += '<h2>임 금 명 세 서</h2>';
+  html += '<p class="doc-sub">' + (p.from || p.to ? dstr(p.from) + ' ~ ' + dstr(p.to) + ' 귀속분' : '2026년 급여분') + '</p>';
+
+  html += '<table class="doc-meta"><tbody>';
+  html += '<tr><th>사업장</th><td>' + esc(p.emp || '○○○') + '</td></tr>';
+  html += '<tr><th>근로자</th><td>' + esc(p.name || '○○○') + (p.birth ? ' (' + dstr(p.birth).replace(/년 |월 /g, '.').replace('일','') + ')' : '') + (p.empid ? ' · 사번 ' + esc(p.empid) : '') + '</td></tr>';
+  html += '<tr><th>임금 지급일</th><td>' + dstr(p.paydate, '____년 __월 __일 지급') + '</td></tr>';
+  html += '<tr><th>지급 방법</th><td>근로자 명의 계좌 입금</td></tr>';
+  html += '</tbody></table>';
+
+  html += '<div class="sum3"><div><span class="k">지급 총액</span><span class="v">' + nf(p.gross) + '원</span></div><div><span class="k">공제 총액</span><span class="v">' + nf(p.ded) + '원</span></div><div><span class="k">실수령액</span><span class="v">' + nf(p.net) + '원</span></div></div>';
+
+  html += '<table class="doc-table"><thead><tr><th class="col-item">지급 항목</th><th class="col-calc">산출식 (계산 방법)</th><th class="col-amt num">금액(원)</th></tr></thead><tbody>';
+  for(var i = 0; i < rows.length; i++){
+    html += '<tr><td>' + esc(rows[i][0]) + '</td><td class="calc">' + esc(rows[i][1]) + '</td><td class="num">' + nf(rows[i][2]) + '</td></tr>';
+  }
+  html += '</tbody><tfoot><tr><td colspan="2">지급 총액</td><td class="num">' + nf(p.gross) + '</td></tr></tfoot></table>';
+
+  html += '<table class="doc-table" style="margin-top:12px"><thead><tr><th class="col-item">공제 항목</th><th class="col-calc">산출 기준 (과세 보수)</th><th class="col-amt num">금액(원)</th></tr></thead><tbody>';
+  if(dedRows.length){
+    for(var j = 0; j < dedRows.length; j++){
+      html += '<tr><td>' + esc(dedRows[j][0]) + '</td><td class="calc">' + esc(dedRows[j][1]) + '</td><td class="num">' + nf(dedRows[j][2]) + '</td></tr>';
+    }
+  } else {
+    html += '<tr><td colspan="3">공제 없음</td></tr>';
+  }
+  html += '</tbody><tfoot><tr><td colspan="2">공제 총액</td><td class="num">' + nf(p.ded) + '</td></tr></tfoot></table>';
+
+  html += '<div class="net"><span class="k">차인지급액 (실수령액)</span><span class="v">' + nf(p.net) + '원</span></div>';
+
+  html += '<div class="sheet-note">';
+  html += '<p>· 산출식은 근로기준법 시행령 제27조의2에 따른 기재사항입니다. 출근일수·근로시간에 따라 달라지는 항목은 계산 방법을 함께 적었습니다.</p>';
+  html += '<p>· ' + (p.over5 ? '5인 이상 사업장이므로 연장·야간·휴일근로에 가산수당이 적용됩니다(제56조).' : '5인 미만 사업장은 연장·야간·휴일근로 가산 의무가 없어 1.0배로 계산했습니다.') + '</p>';
+  html += '<p>· 4대보험료는 참고 요율(' + p.npR + '% / ' + p.hiR + '% / ' + p.ltcR + '% / ' + p.eiR + '%)로 계산한 값이며 실제 고지액과 다를 수 있습니다.</p>';
+  html += '</div>';
+
+  html += '<div class="sign"><div class="sign-cell"><span class="sign-cap">작성자 (사업주)</span><span class="sign-name">' + esc(p.emp || '○○○') + '</span><span class="sign-underline"></span><span class="sign-note">(서명 또는 인)</span>' + (stamped ? sealSVG() : '') + '</div>';
+  html += '<div class="sign-cell"><span class="sign-cap">교부 확인 (근로자)</span><span class="sign-name">' + esc(p.name || '○○○') + '</span><span class="sign-underline"></span><span class="sign-note">(서명)</span></div></div>';
+  html += '</div>';
+  return html;
+}
+
+function paintPay(){
+  var p = payData();
+  $('#btn-seal-p').setAttribute('aria-pressed', sealOn() ? 'true' : 'false');
+  $('#btn-seal-p').classList.toggle('sealed', sealOn());
+  $('#p-size-hint').textContent = p.over5
+    ? '5인 이상: 연장·휴일 1.5배, 야간 가산 0.5배.'
+    : '5인 미만: 연장·휴일 1.0배, 야간 가산 없음.';
+  $('#lv-gross').textContent = won(p.gross);
+  $('#lv-ded').textContent = won(p.ded);
+  $('#lv-net').textContent = won(p.net);
+
+  var f = '';
+  if(p.rate + 0.5 < MIN) f += flagBox('bad', '×', '시급 <b class="mono">' + won(p.rate) + '</b>은(는) 2026년 최저임금 <b class="mono">' + won(MIN) + '</b>보다 낮습니다.');
+  else f += flagBox('ok', '✓', '2026년 최저임금 <b class="mono">' + won(MIN) + '</b> 이상입니다.');
+  if(!p.split) f += flagBox('info', 'i', '주휴수당을 기본급에 포함해 표시합니다(기본급 ' + hh(p.std) + '시간).');
+  if(p.meal > 200000) f += flagBox('warn', '!', '식대가 20만원을 넘으면 초과분은 과세 대상입니다.');
+  if(!p.std) f += flagBox('bad', '!', '월 소정근로시간을 입력하세요.');
+  var slot = $('#p-flags');
+  if(slot) slot.innerHTML = f;
+
+  $('#doc-pay-slot').innerHTML = sheetPay(p);
+  stampPulse.p = false;
+}
+
+function paintCalc(){
+  var c = calcData();
+  var html = '';
+  html += '<div class="live">';
+  html += '<div class="live-row"><span>주 소정근로</span><b>' + hh(c.week) + '시간 · 주 ' + c.days + '일</b></div>';
+  html += '<div class="live-row"><span>주휴시간</span><b>' + (c.holW ? hh(c.holW) + '시간' : '없음 (15시간 미만)') + '</b></div>';
+  html += '<div class="live-row"><span>주휴수당(주)</span><b>' + won(c.holWeekPay) + '</b></div>';
+  html += '<div class="live-row"><span>주 급여 합계</span><b>' + won(c.weekPay + c.holWeekPay) + '</b></div>';
+  html += '<div class="live-row"><span>월 소정근로</span><b>' + hh(c.monthH) + '시간</b></div>';
+  html += '<div class="live-row"><span>월 주휴수당</span><b>' + won(c.monthHol) + '</b></div>';
+  html += '<div class="live-row key"><span>월 예상 급여</span><b>' + won(c.monthPay) + '</b></div>';
+  html += '<div class="live-row"><span>4대보험 근로자 부담 (약 ' + c.insRate.toFixed(1) + '%)</span><b>−' + won(c.ins) + '</b></div>';
+  html += '<div class="live-row key"><span>예상 실수령 (소득세 제외)</span><b>' + won(c.net) + '</b></div>';
+  html += '</div>';
+  $('#k-out').innerHTML = html;
+
+  var f = '';
+  if(c.rate + 0.5 < MIN) f += flagBox('bad', '×', '시급 <b class="mono">' + won(c.rate) + '</b>은(는) 2026년 최저임금 <b class="mono">' + won(MIN) + '</b>보다 <b class="mono">' + won(MIN - c.rate) + '</b> 낮습니다.');
+  else f += flagBox('ok', '✓', '2026년 최저임금 이상입니다. 월 209시간 기준 <b class="mono">' + won(MIN_MONTH) + '</b> 이상이어야 합니다.');
+  if(c.week > 0 && c.week < 15) f += flagBox('info', 'i', '주 15시간 미만이면 주휴수당이 나오지 않습니다.');
+  if(c.week > 40) f += flagBox('info', 'i', '주 40시간을 넘는 시간은 연장근로입니다(5인 이상 1.5배).');
+  $('#k-flags').innerHTML = f;
+
+  /* 체크리스트 */
+  var total = 0, done = 0;
+  ['hire','pay','out'].forEach(function(g){
+    var boxes = $$('[data-chkgrp="' + g + '"] input[type=checkbox]');
+    var n = 0;
+    boxes.forEach(function(b){ if(b.checked) n++; });
+    var el = $('#chk-n-' + g);
+    if(el) el.textContent = n + ' / ' + boxes.length;
+    total += boxes.length; done += n;
+  });
+  $('#chk-total').textContent = done + ' / ' + total;
+  $('#chk-bar').style.width = (total ? (done / total * 100) : 0) + '%';
+}
+
+/* ───────── 문서 텍스트 ───────── */
+function contractText(){
+  var d = contractData();
+  var L = [];
+  L.push('근 로 계 약 서');
+  L.push('(' + sizeText(d.size) + ' / ' + typeText(d.type) + ')');
+  L.push('');
+  L.push((d.emp || '○○○') + ' 대표자 ' + (d.rep || '○○○') + '과(와) 근로자 ' + (d.worker || '○○○') + '은(는) 다음과 같이 근로계약을 체결한다.');
+  L.push('');
+  var i = 1;
+  function li(t, v){ L.push(i + '. ' + t); L.push('   ' + v.replace(/<br>/g, '\n   ').replace(/<[^>]+>/g, '')); i++; }
+  if(d.type === 'open') li('계약기간', '계약기간의 정함이 없이 ' + dstr(d.start) + '부터 근로를 개시한다.');
+  else li('계약기간', dstr(d.start) + '부터 ' + dstr(d.end) + '까지' + (d.months > 0 ? ' (' + d.months + '개월)' : ''));
+  li('근무장소', d.addr || '○○○');
+  li('업무의 내용', d.job || '○○○');
+  li('소정근로시간', '근무일 ' + dowText(d.on) + ' / ' + fTime(d.inT) + ' ~ ' + fTime(d.outT) + ' (휴게 ' + hh(d.brk) + '분)\n   1일 소정근로 ' + hh(d.dailyH) + '시간, 1주 소정근로 ' + hh(d.weekH) + '시간');
+  li('휴일', '주휴일은 매주 ' + DOW[d.holidayIdx] + '요일. 근로기준법 제55조에 따른 유급휴일 부여.');
+  li('임금', (d.payType === 'monthly' ? '월급 ' + won(d.monthPay) + ' (월 소정근로 ' + hh(d.monthH) + '시간 기준, 시급 환산 ' + won(d.rate) + ')' : '시급 ' + won(d.rate) + ' (2026년 최저임금 ' + won(MIN) + ' 이상)') +
+    '\n   월 예상 임금 ' + won(d.monthPay) + ' = 기본급 ' + won(d.basePay) + ' + 주휴수당 ' + won(d.holPay) +
+    '\n   지급일: 매월 ' + Math.round(d.payday) + '일 / 지급방법: 근로자 명의 예금계좌 입금');
+  li('연차 유급휴가', '근로기준법 제60조에 따른 연차 유급휴가를 부여한다.');
+  li('사회보험', '관련 법령에 따라 고용보험·산재보험·국민연금·건강보험에 가입한다.');
+  li('계약서 교부', '이 계약서를 서면으로 작성해 근로자에게 1부 교부하고 1부를 보관한다(근로기준법 제17조).');
+  li('기타', '이 계약에서 정하지 않은 사항은 근로기준법, 취업규칙 및 관계 법령에 따른다.');
+  if(d.size !== 'over5') L.push('   ※ 상시 5명 미만 사업장으로 근로기준법 일부 조항(제23조·제40조·제43조·제56조 등)이 적용되지 않는다.');
+  L.push('');
+  L.push(dstr(todayISO()));
+  L.push('사업주(대표자): ' + (d.rep || '○○○') + '  (서명 또는 인)');
+  L.push('근로자: ' + (d.worker || '○○○') + '  (서명)');
+  L.push('');
+  L.push('※ 2026년 최저임금 시간급 ' + nf(MIN) + '원 기준으로 작성했습니다. 이 문서는 참고용이며 법률 자문이 아닙니다.');
+  return L.join('\n');
+}
+
+function payText(){
+  var p = payData();
+  var L = [];
+  L.push('임 금 명 세 서');
+  L.push('');
+  L.push('사업장: ' + (p.emp || '________'));
+  L.push('근로자: ' + (p.name || '________') + (p.birth ? ' (' + p.birth + ')' : '') + (p.empid ? ' / 사번 ' + p.empid : ''));
+  L.push('임금 지급일: ' + dstr(p.paydate, '____년 __월 __일'));
+  L.push('귀속기간: ' + (p.from || p.to ? dstr(p.from) + ' ~ ' + dstr(p.to) : '—'));
+  L.push('지급방법: 근로자 명의 계좌 입금');
+  L.push('');
+  L.push('[지급 항목]');
+  L.push('기본급 | ' + (p.split ? hh(p.baseH) + '시간 × ' + won(p.rate) : hh(p.std) + '시간 × ' + won(p.rate) + ' (주휴 포함)') + ' | ' + won(p.base));
+  if(p.split) L.push('주휴수당 | ' + hh(p.hol) + '시간 × ' + won(p.rate) + ' | ' + won(p.holPay));
+  if(p.otH) L.push('연장근로수당 | ' + hh(p.otH) + '시간 × ' + won(p.rate) + ' × ' + p.otMult.toFixed(1) + ' | ' + won(p.ot));
+  if(p.niH) L.push('야간근로수당 | ' + hh(p.niH) + '시간 × ' + won(p.rate) + ' × ' + p.niMult.toFixed(1) + ' | ' + won(p.ni));
+  if(p.hdH) L.push('휴일근로수당 | ' + hh(p.hdH) + '시간 × ' + won(p.rate) + ' × ' + p.hdMult.toFixed(1) + ' | ' + won(p.hd));
+  if(p.meal) L.push('식대 | 월 ' + won(p.meal) + ' | ' + won(p.meal));
+  if(p.extra) L.push((p.extraLabel || '기타수당') + ' | 정액 | ' + won(p.extra));
+  L.push('지급 총액: ' + won(p.gross));
+  L.push('');
+  L.push('[공제 항목]');
+  if(p.np) L.push('국민연금 | 과세 보수 ' + won(p.taxable) + ' × ' + p.npR + '% | ' + won(p.np));
+  if(p.hi) L.push('건강보험 | 과세 보수 ' + won(p.taxable) + ' × ' + p.hiR + '% | ' + won(p.hi));
+  if(p.ltc) L.push('장기요양보험 | 과세 보수 ' + won(p.taxable) + ' × ' + p.ltcR + '% | ' + won(p.ltc));
+  if(p.ei) L.push('고용보험 | 과세 보수 ' + won(p.taxable) + ' × ' + p.eiR + '% | ' + won(p.ei));
+  if(p.tax) L.push('소득세 | 간이세액표 기준 | ' + won(p.tax));
+  if(p.ltax) L.push('지방소득세 | 소득세의 10% | ' + won(p.ltax));
+  L.push('공제 총액: ' + won(p.ded));
+  L.push('');
+  L.push('차인지급액(실수령액): ' + won(p.net));
+  L.push('');
+  L.push('※ 4대보험료는 참고 요율로 계산한 값이며 실제 고지액과 다를 수 있습니다.');
+  return L.join('\n');
+}
+
+/* ───────── 저장 · 복사 · 인쇄 ───────── */
+function download(name, text, mime){
+  try{
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      try{ URL.revokeObjectURL(url); }catch(e){}
+      if(a.parentNode) a.parentNode.removeChild(a);
+    }, 4000);
+    return true;
+  }catch(e){
+    toast('저장하지 못했어요. 브라우저 설정을 확인해 주세요.');
+    return false;
+  }
+}
+
+function showCopy(text){
+  var box = $('#copybox');
+  if(!box) return;
+  var ta = $('#cb-text');
+  ta.value = text;
+  box.hidden = false;
+  try{ ta.focus(); ta.select(); }catch(e){}
+}
+
+function copyText(text){
+  function legacy(){
+    var ok = false;
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(e){ ok = false; }
+    if(ok){ toast('복사했어요. 붙여넣기가 안 되면 ‘텍스트 보기’로 직접 복사하세요.'); }
+    else { showCopy(text); toast('이 화면은 자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사하세요.'); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      toast('복사했어요. 메모장에 붙여넣으세요.');
+    }).catch(legacy);
+  } else {
+    legacy();
+  }
+}
+
+function docHTML(title, body){
+  return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<title>' + esc(title) + '</title><style>' +
+    'body{margin:0;padding:24px 18px;background:#fff;color:#111;font-family:"Pretendard",system-ui,"Apple SD Gothic Neo",sans-serif;font-size:12px;line-height:1.6;word-break:keep-all}' +
+    '.sheet{max-width:720px;margin:0 auto;position:relative}' +
+    '.sheet h2{font-size:22px;letter-spacing:.26em;text-align:center;margin:4px 0}' +
+    '.sheet-eyebrow{font-size:10px;letter-spacing:.14em;color:#777;margin:0 0 8px}' +
+    '.doc-sub{text-align:center;color:#555;margin:0 0 14px;font-size:11px}' +
+    '.lead{color:#333;margin:0 0 12px}' +
+    '.clauses{padding:0;margin:0;list-style:none;counter-reset:cl}' +
+    '.clauses li{position:relative;padding-left:22px;margin-bottom:9px;counter-increment:cl}' +
+    '.clauses li::before{content:counter(cl);position:absolute;left:0;top:1px;width:16px;height:16px;border:1px solid #b4342d;border-radius:4px;color:#b4342d;font-size:10px;text-align:center;line-height:15px}' +
+    '.clauses b{display:block;color:#555;font-size:11px}' +
+    '.clauses .sm{color:#777;font-size:10.5px}' +
+    'table{width:100%;border-collapse:collapse;table-layout:fixed;margin:8px 0}' +
+    'th,td{border:1px solid #bbb;padding:5px 6px;text-align:left;vertical-align:top;font-size:11px;overflow-wrap:anywhere}' +
+    '.doc-table thead th{border-top:1.5px solid #111;border-bottom:1px solid #111;font-size:10.5px}' +
+    '.doc-table tfoot td{border-top:1.5px solid #111;font-weight:700}' +
+    '.num{text-align:right;font-family:ui-monospace,Menlo,monospace}' +
+    '.doc-meta th{width:31%;background:#f4f4f4;color:#444}' +
+    '.sum3{display:flex;border:1px solid #bbb;margin:8px 0}' +
+    '.sum3>div{flex:1;padding:6px;text-align:center;border-right:1px solid #bbb}' +
+    '.sum3>div:last-child{border-right:0;background:#f6f6f6}' +
+    '.sum3 .k{display:block;font-size:9.5px;color:#666}.sum3 .v{display:block;font-family:ui-monospace,Menlo,monospace;font-size:12px}' +
+    '.net{display:flex;justify-content:space-between;border:1.5px solid #111;padding:8px 10px;margin-top:10px;font-weight:700}' +
+    '.net .v{font-family:ui-monospace,Menlo,monospace;font-size:15px}' +
+    '.sheet-note{margin-top:12px;border-top:1px dashed #bbb;padding-top:8px;color:#666;font-size:10px}' +
+    '.sheet-note p{margin:0 0 3px}' +
+    '.sheet-date{text-align:center;color:#444;margin:18px 0 12px}' +
+    '.sign{display:flex;gap:16px}' +
+    '.sign-cell{flex:1;text-align:center}' +
+    '.sign-cap{display:block;color:#777;font-size:10px}' +
+    '.sign-name{display:block;font-weight:600;margin-top:2px}' +
+    '.sign-underline{display:block;border-bottom:1px solid #111;height:24px}' +
+    '.sign-note{display:block;color:#888;font-size:9px}' +
+    '.seal{position:absolute;right:4px;top:6px;width:64px;height:64px;color:#c83e37;transform:rotate(-9deg);opacity:.9}' +
+    '.seal-mid{font-size:34px;fill:currentColor}' +
+    '@media print{body{padding:0}.sheet{max-width:none}}' +
+    '</style></head><body>' + body + '</body></html>';
+}
+
+/* ───────── 이벤트 ───────── */
+function saveEl(el){
+  var k = el.getAttribute('data-key');
+  if(!k) return;
+  var v;
+  if(el.tagName === 'BUTTON') v = el.getAttribute('aria-pressed') === 'true' ? '1' : '0';
+  else if(el.type === 'checkbox') v = el.checked ? '1' : '0';
+  else v = el.value;
+  lsSet(k, v);
+}
+
+function loadState(){
+  $$('[data-key]').forEach(function(el){
+    var k = el.getAttribute('data-key');
+    var v = lsGet(k);
+    if(v === null) return;
+    if(el.tagName === 'BUTTON'){ el.setAttribute('aria-pressed', v === '1' ? 'true' : 'false'); }
+    else if(el.type === 'checkbox'){ el.checked = v === '1'; }
+    else el.value = v;
+  });
+  $$('[data-group]').forEach(function(g){
+    var k = g.getAttribute('data-group');
+    var v = lsGet(k) || g.getAttribute('data-def');
+    $$('.seg', g).forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-val') === v ? 'true' : 'false'); });
+  });
+}
+
+var raf = 0;
+function render(){
+  if(raf) return;
+  raf = requestAnimationFrame(function(){
+    raf = 0;
+    paintContract();
+    paintPay();
+    paintCalc();
+  });
+}
+
+function bind(){
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if(t && t.getAttribute && t.getAttribute('data-key')){ saveEl(t); render(); }
+  });
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if(t && t.getAttribute && t.getAttribute('data-key')){ saveEl(t); render(); }
+    if(t && t.getAttribute && t.getAttribute('data-group')){
+      var g = t.closest ? t.closest('[data-group]') : null;
+      if(g) lsSet(g.getAttribute('data-group'), t.getAttribute('data-val'));
+      render();
+    }
+  });
+  document.addEventListener('click', function(e){
+    var seg = e.target.closest ? e.target.closest('.seg') : null;
+    if(seg){
+      var grp = seg.closest('[data-group]');
+      if(grp){
+        $$('.seg', grp).forEach(function(b){ b.setAttribute('aria-pressed', b === seg ? 'true' : 'false'); });
+        lsSet(grp.getAttribute('data-group'), seg.getAttribute('data-val'));
+        render();
+      }
+      return;
+    }
+    var dow = e.target.closest ? e.target.closest('.dow') : null;
+    if(dow){
+      var on = dow.getAttribute('aria-pressed') === 'true';
+      dow.setAttribute('aria-pressed', on ? 'false' : 'true');
+      saveEl(dow);
+      render();
+      return;
+    }
+  });
+}
+
+function bindButtons(){
+  function doPrint(){
+    toast('인쇄 창이 열립니다. PDF는 인쇄 대화상자에서 ‘PDF로 저장’을 고르세요.');
+    setTimeout(function(){ try{ window.print(); }catch(e){} }, 260);
+  }
+  $('#btn-print-c').addEventListener('click', doPrint);
+  $('#btn-print-p').addEventListener('click', doPrint);
+
+  $('#btn-copy-c').addEventListener('click', function(){ copyText(contractText()); });
+  $('#btn-copy-p').addEventListener('click', function(){ copyText(payText()); });
+  $('#btn-text-c').addEventListener('click', function(){ showCopy(contractText()); });
+  $('#btn-text-p').addEventListener('click', function(){ showCopy(payText()); });
+
+  function closeCopy(){ var b = $('#copybox'); if(b){ b.hidden = true; } }
+  $('#cb-close').addEventListener('click', closeCopy);
+  $('#cb-select').addEventListener('click', function(){
+    var ta = $('#cb-text');
+    try{ ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); toast('전체 선택했어요. 복사 버튼을 눌러 주세요.'); }catch(e){}
+  });
+  $('#cb-copy').addEventListener('click', function(){
+    var ta = $('#cb-text');
+    var ok = false;
+    try{ ta.focus(); ta.select(); ok = document.execCommand('copy'); }catch(e){}
+    toast(ok ? '복사했어요.' : '자동 복사가 안 되면 글을 길게 눌러 주세요.');
+  });
+
+  $('#btn-html-c').addEventListener('click', function(){
+    var d = contractData();
+    var name = '근로계약서_' + (d.worker || '근로자') + '_' + todayISO() + '.html';
+    if(download(name, docHTML('근로계약서', sheetContract(d)), 'text/html;charset=utf-8')) toast('HTML 파일로 저장했어요.');
+  });
+  $('#btn-html-p').addEventListener('click', function(){
+    var p = payData();
+    var name = '임금명세서_' + (p.name || '근로자') + '_' + (p.paydate || todayISO()) + '.html';
+    if(download(name, docHTML('임금명세서', sheetPay(p)), 'text/html;charset=utf-8')) toast('HTML 파일로 저장했어요.');
+  });
+  $('#btn-txt-c').addEventListener('click', function(){
+    var d = contractData();
+    if(download('근로계약서_' + (d.worker || '근로자') + '_' + todayISO() + '.txt', contractText())) toast('텍스트 파일로 저장했어요.');
+  });
+  $('#btn-txt-p').addEventListener('click', function(){
+    var p = payData();
+    if(download('임금명세서_' + (p.name || '근로자') + '_' + (p.paydate || todayISO()) + '.txt', payText())) toast('텍스트 파일로 저장했어요.');
+  });
+
+  $('#btn-seal-c').addEventListener('click', function(){
+    var on = sealOn();
+    lsSet('boss_kit_seal', on ? '0' : '1');
+    stampPulse.c = !on;
+    paintContract();
+    paintPay();
+    toast(!on ? '인감을 날인했어요.' : '인감을 지웠어요.');
+  });
+  $('#btn-seal-p').addEventListener('click', function(){
+    var on = sealOn();
+    lsSet('boss_kit_seal', on ? '0' : '1');
+    stampPulse.p = !on;
+    paintContract();
+    paintPay();
+    toast(!on ? '인감을 날인했어요.' : '인감을 지웠어요.');
+  });
+
+  /* 계약서 값 불러오기 */
+  $('#btn-fill-p').addEventListener('click', function(){
+    var d = contractData();
+    function set(k, v){
+      var el = $('[data-key="' + k + '"]');
+      if(!el) return;
+      if(el.type === 'checkbox'){ el.checked = !!v; lsSet(k, v ? '1' : '0'); }
+      else { el.value = v; lsSet(k, String(v)); }
+    }
+    set('boss_kit_p_emp', d.emp);
+    set('boss_kit_p_name', d.worker);
+    set('boss_kit_p_birth', d.birth);
+    set('boss_kit_p_rate', Math.round(d.rate));
+    set('boss_kit_p_std', d.monthH);
+    set('boss_kit_p_holiday', d.holMonth);
+    var g = document.querySelector('[data-group="boss_kit_p_size"]');
+    if(g){
+      $$('.seg', g).forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-val') === d.size ? 'true' : 'false'); });
+      lsSet('boss_kit_p_size', d.size);
+    }
+    render();
+    toast('근로계약서 값으로 채웠어요. 근무시간·수당을 확인하세요.');
+  });
+
+  /* 체크리스트 초기화 (두 번 눌러 실행) */
+  var armed = false, armTimer = null;
+  $('#chk-reset').addEventListener('click', function(){
+    var btn = $('#chk-reset');
+    if(!armed){
+      armed = true;
+      btn.innerHTML = '<span class="ti" aria-hidden="true">⚠</span>한 번 더 누르면 지워요';
+      clearTimeout(armTimer);
+      armTimer = setTimeout(function(){
+        armed = false;
+        btn.innerHTML = '<span class="ti" aria-hidden="true">↺</span>체크 초기화';
+      }, 3200);
+      return;
+    }
+    clearTimeout(armTimer);
+    armed = false;
+    btn.innerHTML = '<span class="ti" aria-hidden="true">↺</span>체크 초기화';
+    $$('[data-key^="boss_kit_chk_"]').forEach(function(el){
+      el.checked = false;
+      lsDel(el.getAttribute('data-key'));
+    });
+    paintCalc();
+    toast('체크를 모두 지웠어요.');
+  });
+
+  /* 탭 */
+  $$('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var key = tab.getAttribute('data-tab');
+      $$('.tab').forEach(function(t){
+        var on = t === tab;
+        t.classList.toggle('on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      $$('.panel').forEach(function(p){
+        var on = p.id === 'panel-' + key;
+        p.classList.toggle('on', on);
+        if(on) p.removeAttribute('hidden'); else p.setAttribute('hidden','');
+      });
+      try{ sessionStorage.setItem('boss_kit_tab', key); }catch(e){}
+      render();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+    tab.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        var tabs = $$('.tab');
+        var i = tabs.indexOf(tab);
+        var n = (e.key === 'ArrowRight') ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
+        tabs[n].click();
+        tabs[n].focus();
+      }
+    });
+  });
+
+  try{
+    var saved = sessionStorage.getItem('boss_kit_tab');
+    if(saved && saved !== 'contract'){
+      var t = document.querySelector('.tab[data-tab="' + saved + '"]');
+      if(t) t.click();
+    }
+  }catch(e){}
+}
+
+/* ───────── 시작 ───────── */
+function start(){
+  /* 기본 날짜: 오늘 / 1년 뒤 (저장하지 않음) */
+  var sEl = $('[data-key="boss_kit_c_start"]');
+  var eEl = $('[data-key="boss_kit_c_end"]');
+  if(sEl && !sEl.value && lsGet('boss_kit_c_start') === null) sEl.value = todayISO();
+  if(eEl && !eEl.value && lsGet('boss_kit_c_end') === null) eEl.value = addYears(todayISO(), 1);
+
+  var pPay = $('[data-key="boss_kit_p_paydate"]');
+  if(pPay && !pPay.value && lsGet('boss_kit_p_paydate') === null) pPay.value = todayISO();
+  var pFrom = $('[data-key="boss_kit_p_from"]');
+  if(pFrom && !pFrom.value && lsGet('boss_kit_p_from') === null){
+    var d = new Date(); var f = new Date(d.getFullYear(), d.getMonth(), 1);
+    pFrom.value = iso(f);
+  }
+  var pTo = $('[data-key="boss_kit_p_to"]');
+  if(pTo && !pTo.value && lsGet('boss_kit_p_to') === null){
+    var d2 = new Date(); var last = new Date(d2.getFullYear(), d2.getMonth()+1, 0);
+    pTo.value = iso(last);
+  }
+
+  loadState();
+  bind();
+  bindButtons();
+  render();
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();
+
+})();
+</script>
+</body>
+</html>
