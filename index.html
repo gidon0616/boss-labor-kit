@@ -504,6 +504,18 @@ details.more li::before{ content:'✓'; position:absolute; left:0; color:var(--o
 }
 .cb-actions{ display:flex; gap:6px; }
 
+/* ───────────────────── 제휴(광고) 슬롯 · 인쇄 시 숨김 ───────────────────── */
+.adslot{ margin:4px 0 14px; }
+.adslot-in{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
+  padding:12px 13px 11px; text-align:center; box-shadow:var(--shadow);
+}
+.adslot-lab{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.14em;
+  color:var(--ink-3); margin:0 0 8px;
+}
+.adslot-note{ margin:9px 0 0; font-size:11px; line-height:1.55; color:var(--ink-3); }
+
 /* ───────────────────── 인쇄 ───────────────────── */
 @media print{
   @page{ size:A4; margin:12mm 12mm; }
@@ -901,6 +913,16 @@ details.more li::before{ content:'✓'; position:absolute; left:0; color:var(--o
   </div>
 </section>
 
+<!-- 09 제휴(텐핑 소문박스) · .no-print: 인쇄·PDF 저장 시 출력되지 않음 -->
+<section class="adslot no-print" aria-label="제휴 콘텐츠">
+  <div class="adslot-in">
+    <p class="adslot-lab">AD · 제휴</p>
+    <tenping class="adsbytenping" style="width:100%;max-width:768px;margin:0px auto;display:block;" tenping-ad-display-type="1LawCE8FqKOhetXZhMopsQ%3d%3d" tenping-ad-client="5pO7z9b4VCz88E5yj%2fFC46TUQodyfIcK2w2m%2blJIGMdhKxvT0VTqtGk1Y9VYZtoV"></tenping>
+    <p class="adslot-note">추천·제휴 콘텐츠를 포함하고 있으며, 이용 시 소정의 수수료를 받을 수 있습니다.</p>
+  </div>
+</section>
+<script async src="https://ads.tenping.kr/scripts/adsbytenping.min.js"></script>
+
 </main>
 
 <div class="copybox no-print" id="copybox" hidden role="dialog" aria-modal="false" aria-labelledby="cb-title">
@@ -915,7 +937,7 @@ details.more li::before{ content:'✓'; position:absolute; left:0; color:var(--o
 
 <footer class="foot no-print">
   <p>이 도구는 서류 작성을 돕는 참고 도구이며 법률 자문이 아닙니다. 실제 근로관계·사업장 규모에 따라 적용 법조가 달라질 수 있으니 중요한 판단은 노무사나 고용노동부(1350)에 확인하세요.</p>
-  <p>입력한 내용은 이 기기에 자동으로 저장되며 외부로 전송되지 않습니다. 다만 방문 통계(방문 페이지·기기·브라우저 정보)는 Google Analytics로 수집됩니다.</p>
+  <p>입력한 내용은 이 기기에 자동으로 저장되며 외부로 전송되지 않습니다. 다만 방문 통계(방문 페이지·기기·브라우저 정보)는 Google Analytics로 수집되고, 광고는 텐핑(Tenping) 소문박스로 표시됩니다.</p>
 </footer>
 
 <script>
